@@ -30,8 +30,16 @@ p.sub{color:var(--soft);margin:4px 0 0;font-size:.95rem}
 .empty-hero h2{font-size:1.6rem;margin:0 0 8px;font-weight:800}
 .empty-hero p{color:#a3c7b8;margin:0 0 20px;font-size:.95rem}
 .btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.btn.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.thumb{height:150px;background:var(--bg);border-radius:8px;display:grid;place-items:center;overflow:hidden;font-size:.82rem;color:var(--soft)}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.card-title{font-weight:700;font-size:.95rem;word-break:break-word}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--soft)}
+.meta select{padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.78rem}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -52,29 +60,237 @@ p.sub{color:var(--soft);margin:4px 0 0;font-size:.95rem}
     <h1>Mi taller de diseños</h1>
     <p class="sub">Tu biblioteca de proyectos guardados</p>
   </div>
-  <a href="planner.html" class="btn">Agregar diseños</a>
+  <div>
+    <input type="file" id="fileInput" accept="image/*,.svg,.pdf" multiple hidden>
+    <button type="button" class="btn" id="addBtn">Agregar diseños</button>
+  </div>
 </header>
 
 <div class="container">
-  <div class="filters">
-    <button class="chip active">Todo (0)</button>
-    <button class="chip">Favoritos (0)</button>
-    <button class="chip">Planners (0)</button>
-    <button class="chip">Stickers (0)</button>
-    <button class="chip">Corte Cricut (0)</button>
+  <div class="filters" id="filters">
+    <button type="button" class="chip active" data-filter="all">Todo (0)</button>
+    <button type="button" class="chip" data-filter="fav">Favoritos (0)</button>
+    <button type="button" class="chip" data-filter="Planners">Planners (0)</button>
+    <button type="button" class="chip" data-filter="Stickers">Stickers (0)</button>
+    <button type="button" class="chip" data-filter="Corte Cricut">Corte Cricut (0)</button>
   </div>
 
-  <input type="text" class="search-bar" placeholder="Buscar por nombre, etiqueta o nota...">
+  <input type="text" id="searchInput" class="search-bar" placeholder="Buscar por nombre, etiqueta o nota...">
 
   <div class="banner-info">
     Tus archivos se guardan en este navegador y este dispositivo, no en internet. Para usarlos en otro equipo, descárgalos desde cada diseño. Para Cricut, sube SVG o PNG.
   </div>
 
-  <div class="empty-hero">
+  <div class="empty-hero" id="emptyHero">
     <h2>Empieza tu colección</h2>
     <p>Sube tus planners, stickers y archivos de corte para tenerlos en un solo lugar.</p>
-    <a href="planner.html" class="btn">Agregar diseños</a>
+    <button type="button" class="btn" id="emptyAddBtn">Agregar diseños</button>
   </div>
+
+  <div class="grid" id="grid"></div>
 </div>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'darrmilly_taller_items_v1';
+  var items = [];
+  var activeFilter = 'all';
+  var searchQuery = '';
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      items = raw ? JSON.parse(raw) : [];
+    } catch(e) {
+      items = [];
+    }
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch(e) {
+      alert('El almacenamiento local del navegador está lleno. Intenta eliminar algún archivo grande.');
+    }
+  }
+
+  function guessCategory(name){
+    var lower = name.toLowerCase();
+    if(lower.includes('planner')) return 'Planners';
+    if(lower.includes('sticker')) return 'Stickers';
+    if(lower.endsWith('.svg') || lower.includes('corte') || lower.includes('cricut')) return 'Corte Cricut';
+    return 'Stickers';
+  }
+
+  function updateCounts(){
+    var chips = document.querySelectorAll('#filters .chip');
+    var counts = {
+      all: items.length,
+      fav: items.filter(function(x){ return x.fav; }).length,
+      Planners: items.filter(function(x){ return x.category === 'Planners'; }).length,
+      Stickers: items.filter(function(x){ return x.category === 'Stickers'; }).length,
+      'Corte Cricut': items.filter(function(x){ return x.category === 'Corte Cricut'; }).length
+    };
+    var labels = {
+      all: 'Todo',
+      fav: 'Favoritos',
+      Planners: 'Planners',
+      Stickers: 'Stickers',
+      'Corte Cricut': 'Corte Cricut'
+    };
+    chips.forEach(function(ch){
+      var f = ch.getAttribute('data-filter');
+      ch.textContent = labels[f] + ' (' + (counts[f] || 0) + ')';
+      ch.classList.toggle('active', f === activeFilter);
+    });
+  }
+
+  function render(){
+    updateCounts();
+    var q = searchQuery.trim().toLowerCase();
+    var filtered = items.filter(function(item){
+      var matchFilter = true;
+      if(activeFilter === 'fav') matchFilter = !!item.fav;
+      else if(activeFilter !== 'all') matchFilter = item.category === activeFilter;
+
+      var matchSearch = !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
+      return matchFilter && matchSearch;
+    });
+
+    var grid = document.getElementById('grid');
+    var empty = document.getElementById('emptyHero');
+    grid.innerHTML = '';
+
+    if(items.length === 0){
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    if(filtered.length === 0){
+      grid.innerHTML = '<p style="color:var(--soft)">No hay diseños que coincidan con el filtro o búsqueda.</p>';
+      return;
+    }
+
+    filtered.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      if(item.dataUrl && item.dataUrl.startsWith('data:image/')){
+        var img = document.createElement('img');
+        img.src = item.dataUrl;
+        img.alt = item.name;
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = item.name.split('.').pop().toUpperCase() || 'ARCHIVO';
+      }
+
+      var title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = item.name;
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var sel = document.createElement('select');
+      ['Planners','Stickers','Corte Cricut'].forEach(function(cat){
+        var opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if(item.category === cat) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function(){
+        item.category = this.value;
+        save();
+        render();
+      });
+
+      var favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'btn sm g';
+      favBtn.textContent = item.fav ? '★ Fav' : '☆ Fav';
+      favBtn.addEventListener('click', function(){
+        item.fav = !item.fav;
+        save();
+        render();
+      });
+
+      meta.appendChild(sel);
+      meta.appendChild(favBtn);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+
+      var dlBtn = document.createElement('a');
+      dlBtn.className = 'btn sm';
+      dlBtn.href = item.dataUrl;
+      dlBtn.download = item.name;
+      dlBtn.textContent = 'Descargar';
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn sm g';
+      delBtn.textContent = 'Eliminar';
+      delBtn.addEventListener('click', function(){
+        items = items.filter(function(x){ return x.id !== item.id; });
+        save();
+        render();
+      });
+
+      actions.appendChild(dlBtn);
+      actions.appendChild(delBtn);
+
+      card.appendChild(thumb);
+      card.appendChild(title);
+      card.appendChild(meta);
+      card.appendChild(actions);
+      grid.appendChild(card);
+    });
+  }
+
+  var fileInput = document.getElementById('fileInput');
+  document.getElementById('addBtn').addEventListener('click', function(){ fileInput.click(); });
+  document.getElementById('emptyAddBtn').addEventListener('click', function(){ fileInput.click(); });
+
+  fileInput.addEventListener('change', function(){
+    var files = Array.prototype.slice.call(this.files || []);
+    files.forEach(function(file){
+      var reader = new FileReader();
+      reader.onload = function(ev){
+        items.unshift({
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name: file.name,
+          category: guessCategory(file.name),
+          fav: false,
+          dataUrl: ev.target.result
+        });
+        save();
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+    this.value = '';
+  });
+
+  document.querySelectorAll('#filters .chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      activeFilter = this.getAttribute('data-filter');
+      render();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function(){
+    searchQuery = this.value;
+    render();
+  });
+
+  load();
+  render();
+})();
+</script>
 </body>
 </html>
