@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudio de Planners, Stickers & Cricut</title>
+<style>
+:root{
+  --ink:#1f2a44;--soft:#5b6785;--paper:#ffffff;--line:#d9e0ea;--bg:#eef2f1;--accent:#e8467c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1400px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:1.35rem;margin:0}
+.sub{font-size:.82rem;color:var(--soft)}
+.app{max-width:1400px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:280px 1fr 290px;gap:14px}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.panel h2{font-size:.92rem;margin:2px 0 0;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.stage{background:#cfd6d4;border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:620px;justify-content:center}
+canvas{width:100%;max-width:560px;height:auto;box-shadow:0 4px 18px rgba(0,0,0,.25);background:#fff;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.nav{display:flex;gap:8px;align-items:center;color:#1f2a44;flex-wrap:wrap;justify-content:center}
+label{font-size:.8rem;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit;color:inherit}
+input,select{padding:7px 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+input[type=color]{padding:2px;height:34px;cursor:pointer}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;text-align:center}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.g{background:#fff;color:#1f2a44;border:1.5px solid var(--line);font-weight:600}
+.btn.sm{padding:6px 8px;font-size:.8rem}
+.btn.danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.chk{flex-direction:row;align-items:center;gap:8px;cursor:pointer}
+.layers{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)}
+.layer-item{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;background:var(--paper);cursor:pointer;font-size:.82rem;border:1.5px solid transparent}
+.layer-item.active{border-color:var(--accent);font-weight:700}
+.hint{font-size:.78rem;color:var(--soft);background:var(--bg);padding:8px;border-radius:8px}
+hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+@media (max-width:1080px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Estudio de Planners, Stickers & Cricut</h1>
+    <div class="sub">Diseña, sube tus ilustraciones, agrega formas y exporta para imprimir o cortar en Cricut</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn g" id="png" type="button">PNG Hoja (300 DPI)</button>
+    <button class="btn g" id="pngTrans" type="button" title="Ideal para Print Then Cut en Cricut">PNG Stickers (Sin fondo)</button>
+    <button class="btn g" id="svgCut" type="button" title="Exporta formas y contornos para corte">SVG Corte Cricut</button>
+    <button class="btn" id="pdf" type="button">PDF Completo</button>
+  </div>
+</header>
+
+<div class="app">
+  <!-- PANEL IZQUIERDO: PLANTILLA Y CONFIGURACIÓN -->
+  <div class="panel">
+    <h2>1. Base / Plantilla</h2>
+    <label>Modo de proyecto
+      <select id="type">
+        <option value="month">Planner Mensual (12 págs)</option>
+        <option value="week">Planner Semanal (52 págs)</option>
+        <option value="habit">Tracker de Hábitos (12 págs)</option>
+        <option value="notes">Hoja de Notas (1 pág)</option>
+        <option value="stickers">Hoja de Stickers Cricut (1 pág)</option>
+        <option value="sticky">Sticky Notes / Notas Adhesivas (1 pág)</option>
+        <option value="blank">Lienzo en blanco (Diseño libre)</option>
+      </select>
+    </label>
+    <label>Tamaño de hoja
+      <select id="paper">
+        <option value="215.9,279.4">Carta vertical (8.5 × 11" - Cricut)</option>
+        <option value="171.45,234.95">Área máx. Print Then Cut Cricut</option>
+        <option value="148,210">A5 vertical</option>
+        <option value="210,297">A4 vertical</option>
+        <option value="297,210">A4 horizontal</option>
+        <option value="139.7,215.9">Media carta</option>
+      </select>
+    </label>
+    <div class="two">
+      <label>Año<input id="year" type="number" value="2027" min="2000" max="2100"></label>
+      <label>Mes inicio<select id="m0"></select></label>
+    </div>
+    <label>Título / Nombre<input id="name" value="Mi diseño" maxlength="60"></label>
+    <div class="two">
+      <label>Color base<input type="color" id="col" value="#e8467c"></label>
+      <label>Estilo notas
+        <select id="ns">
+          <option value="grid">Cuadrícula</option>
+          <option value="dots">Puntos</option>
+          <option value="lines">Líneas</option>
+        </select>
+      </label>
+    </div>
+    <label class="chk"><input type="checkbox" id="mon" checked> Semana inicia en lunes</label>
+    <label class="chk"><input type="checkbox" id="cricutMarks"> Mostrar marcas guía de corte Cricut</label>
+  </div>
+
+  <!-- CENTRO: LIENZO INTERACTIVO -->
+  <div class="stage">
+    <canvas id="cv" aria-label="Lienzo de diseño"></canvas>
+    <div class="nav">
+      <button class="btn g sm" id="prev" type="button">‹ Anterior</button>
+      <span id="pg">Página 1 de 1</span>
+      <button class="btn g sm" id="next" type="button">Siguiente ›</button>
+    </div>
+    <div class="hint">
+      💡 <strong>Tip:</strong> Haz clic sobre cualquier imagen, forma o texto en el lienzo para seleccionarlo y arrastrarlo. Usa la rueda del mouse o el panel derecho para escalar y rotar.
+    </div>
+  </div>
+
+  <!-- PANEL DERECHO: SUBIR DISEÑOS, FORMAS Y CAPAS -->
+  <div class="panel">
+    <h2>2. Tus Diseños & Formas</h2>
+    <label class="btn" style="cursor:pointer">
+      + Subir imagen / diseño (PNG, JPG, SVG)
+      <input type="file" id="upload" accept="image/*" multiple hidden>
+    </label>
+
+    <div class="three">
+      <button class="btn g sm" type="button" data-add="rect">▭ Cuadro</button>
+      <button class="btn g sm" type="button" data-add="circle">● Círculo</button>
+      <button class="btn g sm" type="button" data-add="star">★ Estrella</button>
+      <button class="btn g sm" type="button" data-add="heart">♥ Corazón</button>
+      <button class="btn g sm" type="button" data-add="pill">⬭ Etiqueta</button>
+      <button class="btn g sm" type="button" data-add="text">T Texto</button>
+    </div>
+
+    <hr>
+    <h2>3. Capas en esta página</h2>
+    <div class="layers" id="layerList">
+      <div style="color:var(--soft);font-size:.8rem;text-align:center;padding:8px">Aún no hay elementos agregados</div>
+    </div>
+
+    <div id="props" style="display:none;flex-direction:column;gap:8px">
+      <hr>
+      <h2>4. Editar elemento</h2>
+      <label id="textWrap" style="display:none">Texto
+        <input id="elText" type="text" placeholder="Escribe aquí...">
+      </label>
+      <div class="two">
+        <label>Tamaño (%)<input id="elScale" type="range" min="10" max="300" value="100"></label>
+        <label>Rotación (°)<input id="elRot" type="range" min="-180" max="180" value="0"></label>
+      </div>
+      <div class="two" id="colorWrap">
+        <label>Relleno<input id="elFill" type="color" value="#ffd1e0"></label>
+        <label>Borde<input id="elStroke" type="color" value="#e8467c"></label>
+      </div>
+      <div class="two">
+        <label>Grosor borde (mm)<input id="elStrokeW" type="number" min="0" max="10" step="0.2" value="0.6"></label>
+        <label>Opacidad (%)<input id="elAlpha" type="number" min="10" max="100" step="5" value="100"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="elSticker"> Borde blanco tipo Sticker (Cricut Offset)</label>
+      <div class="three">
+        <button class="btn g sm" id="dupEl" type="button">Duplicar</button>
+        <button class="btn g sm" id="frontEl" type="button">Al frente</button>
+        <button class="btn danger sm" id="delEl" type="button">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DIA=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const cv=document.getElementById('cv');
+  const ctx=cv.getContext('2d');
+  let page=0;
+
+  // Elementos añadidos por página: { [pageIndex]: [ {id, kind, x, y, w, h, rot, fill, stroke, strokeW, alpha, stickerOffset, text, img, label} ] }
+  const elementsByPage={};
+  let selectedId=null;
+  let dragging=false,dragOffX=0,dragOffY=0;
+
+  function $(id){return document.getElementById(id);}
+  $('m0').innerHTML=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+
+  function getPageElements(p=page){
+    if(!elementsByPage[p])elementsByPage[p]=[];
+    return elementsByPage[p];
+  }
+
+  function getSelected(){
+    return getPageElements().find(el=>el.id===selectedId)||null;
+  }
+
+  function st(){
+    const [w,h]=$('paper').value.split(',').map(Number);
+    const parsedYear=parseInt($('year').value,10);
+    const y=Number.isFinite(parsedYear)?Math.min(2100,Math.max(2000,parsedYear)):2027;
+    return {
+      W:w,H:h,
+      type:$('type').value,
+      y,
+      m0:parseInt($('m0').value,10)||0,
+      mon:$('mon').checked,
+      col:$('col').value,
+      name:$('name').value.trim(),
+      ns:$('ns').value,
+      cricutMarks:$('cricutMarks').checked
+    };
+  }
+
+  function count(s){return s.type==='week'?52:(s.type==='month'||s.type==='habit')?12:1;}
+  function dayIdx(d,s){return s.mon?(d+6)%7:d;}
+  function names(s){return Array.from({length:7},(_,i)=>DIA[s.mon?(i+1)%7:i]);}
+
+  function hdr(c,S,s,title,sub){
+    c.fillStyle=s.col;
+    c.fillRect(0,0,s.W*S,3*S);
+    c.fillStyle='#1f2a44';
+    c.textAlign='left';
+    c.textBaseline='alphabetic';
+    c.font=`800 ${(s.W*0.075)*S}px system-ui,sans-serif`;
+    c.fillText(title,10*S,22*S);
+    c.fillStyle='#6b7690';
+    c.font=`500 ${3.5*S}px system-ui,sans-serif`;
+    c.fillText(sub,10*S,29*S);
+    if(s.name){
+      c.textAlign='right';
+      c.fillText(s.name,(s.W-10)*S,12*S);
+    }
+  }
+
+  function drawCricutGuides(c,S,s){
+    if(!s.cricutMarks)return;
+    const m=8*S,len=6*S;
+    c.save();
+    c.strokeStyle='#111827';
+    c.lineWidth=0.6*S;
+    // Esquinas de registro estilo Print Then Cut
+    [[m,m,1,1],[s.W*S-m,m,-1,1],[m,s.H*S-m,1,-1],[s.W*S-m,s.H*S-m,-1,-1]].forEach(([x,y,dx,dy])=>{
+      c.beginPath();
+      c.moveTo(x+dx*len,y);
+      c.lineTo(x,y);
+      c.lineTo(x,y+dy*len);
+      c.stroke();
+    });
+    c.restore();
+  }
+
+  function month(c,S,s,k){
+    const mm=(s.m0+k)%12,yy=s.y+Math.floor((s.m0+k)/12);
+    hdr(c,S,s,MES[mm],String(yy));
+    const days=new Date(yy,mm+1,0).getDate();
+    const off=dayIdx(new Date(yy,mm,1).getDay(),s);
+    const rows=Math.ceil((off+days)/7);
+    const x0=10,w=(s.W-20)/7,y0=36,hh=8,ch=(s.H-y0-hh-10)/rows;
+    names(s).forEach((n,i)=>{
+      c.fillStyle=s.col;
+      c.fillRect((x0+i*w)*S,y0*S,w*S,hh*S);
+      c.fillStyle='#fff';
+      c.textAlign='center';
+      c.font=`700 ${3.3*S}px system-ui,sans-serif`;
+      c.fillText(n,(x0+i*w+w/2)*S,(y0+5.3)*S);
+    });
+    c.strokeStyle='#c9d0dc';
+    c.lineWidth=0.3*S;
+    for(let r=0;r<rows;r++){
+      for(let q=0;q<7;q++){
+        const x=(x0+q*w)*S,y=(y0+hh+r*ch)*S;
+        c.strokeRect(x,y,w*S,ch*S);
+        const d=r*7+q-off+1;
+        if(d>=1&&d<=days){
+          c.fillStyle='#1f2a44';
+          c.textAlign='left';
+          c.font=`600 ${3.5*S}px system-ui,sans-serif`;
+          c.fillText(String(d),x+1.6*S,y+5*S);
+        }
+      }
+    }
+  }
+
+  function week(c,S,s,k){
+    const startRef=new Date(s.y,s.m0,1);
+    const d0=new Date(startRef);
+    d0.setDate(startRef.getDate()-dayIdx(startRef.getDay(),s)+7*k);
+    const d6=new Date(d0);
+    d6.setDate(d0.getDate()+6);
+    hdr(c,S,s,'Semana '+(k+1),`${d0.getDate()} ${MES[d0.getMonth()].slice(0,3)} – ${d6.getDate()} ${MES[d6.getMonth()].slice(0,3)} ${d6.getFullYear()}`);
+    const y0=36,rh=(s.H-y0-10)/7;
+    for(let i=0;i<7;i++){
+      const d=new Date(d0);
+      d.setDate(d0.getDate()+i);
+      const y=(y0+i*rh)*S;
+      c.fillStyle=s.col;
+      c.fillRect(10*S,y,2*S,rh*S-2*S);
+      c.fillStyle='#1f2a44';
+      c.textAlign='left';
+      c.font=`700 ${3.9*S}px system-ui,sans-serif`;
+      c.fillText(`${DIA[d.getDay()]} ${d.getDate()}`,15*S,y+6*S);
+      c.strokeStyle='#d5dbe6';
+      c.lineWidth=0.3*S;
+      for(let l=1;l<=2;l++){
+        const ly=y+(6+l*(rh-9)/2.2)*S;
+        c.beginPath();c.moveTo(15*S,ly);c.lineTo((s.W-10)*S,ly);c.stroke();
+      }
+    }
+  }
+
+  function habit(c,S,s,k){
+    const mm=(s.m0+k)%12,yy=s.y+Math.floor((s.m0+k)/12);
+    const days=new Date(yy,mm+1,0).getDate();
+    hdr(c,S,s,'Hábitos · '+MES[mm],String(yy));
+    const lx=10,lw=s.W*0.28,cw=(s.W-20-lw)/days,y0=36,rows=12,rh=(s.H-y0-8-10)/rows;
+    c.textAlign='center';
+    c.font=`600 ${Math.min(3,cw*0.9)*S}px system-ui,sans-serif`;
+    c.fillStyle=s.col;
+    for(let d=0;d<days;d++)c.fillText(String(d+1),(lx+lw+d*cw+cw/2)*S,(y0+5)*S);
+    c.strokeStyle='#c9d0dc';
+    c.lineWidth=0.3*S;
+    for(let r=0;r<rows;r++){
+      const y=(y0+8+r*rh)*S;
+      c.strokeRect(lx*S,y,lw*S,rh*S);
+      c.fillStyle='#8b96ad';
+      c.textAlign='left';
+      c.font=`500 ${Math.min(2.8,rh*0.45)*S}px system-ui,sans-serif`;
+      c.fillText(`Hábito ${r+1}`,(lx+1.5)*S,y+rh*0.62*S);
+      for(let d2=0;d2<days;d2++)c.strokeRect((lx+lw+d2*cw)*S,y,cw*S,rh*S);
+    }
+  }
+
+  function notes(c,S,s){
+    hdr(c,S,s,'Notas',s.name||'');
+    const x0=10,y0=36,w=s.W-20,h=s.H-y0-10;
+    c.strokeStyle='#cdd4e0';c.fillStyle='#b7c0d0';c.lineWidth=0.25*S;
+    const g=6;
+    if(s.ns==='lines'){
+      for(let y=y0+g;y<=y0+h;y+=g){c.beginPath();c.moveTo(x0*S,y*S);c.lineTo((x0+w)*S,y*S);c.stroke();}
+    }else if(s.ns==='grid'){
+      for(let y1=y0;y1<=y0+h;y1+=g){c.beginPath();c.moveTo(x0*S,y1*S);c.lineTo((x0+w)*S,y1*S);c.stroke();}
+      for(let x1=x0;x1<=x0+w;x1+=g){c.beginPath();c.moveTo(x1*S,y0*S);c.lineTo(x1*S,(y0+h)*S);c.stroke();}
+    }else{
+      for(let y2=y0;y2<=y0+h;y2+=g)for(let x2=x0;x2<=x0+w;x2+=g){c.beginPath();c.arc(x2*S,y2*S,0.4*S,0,Math.PI*2);c.fill();}
+    }
+  }
+
+  function stickers(c,S,s){
+    // Cuadrícula guía tenue para organizar stickers
+    const cols=3,rows=4,pad=14,gap=8;
+    const cw=(s.W-pad*2-gap*(cols-1))/cols;
+    const ch=(s.H-pad*2-gap*(rows-1))/rows;
+    c.save();
+    c.setLineDash([2*S,2*S]);
+    c.strokeStyle='#d6dde8';
+    c.lineWidth=0.3*S;
+    for(let r=0;r<rows;r++){
+      for(let col=0;col<cols;col++){
+        const x=(pad+col*(cw+gap))*S,y=(pad+r*(ch+gap))*S;
+        c.beginPath();
+        c.roundRect(x,y,cw*S,ch*S,4*S);
+        c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  function sticky(c,S,s){
+    // Plantilla de Sticky Notes (2x3 bloques cortables con cabecera de color)
+    const cols=2,rows=3,pad=12,gap=10;
+    const cw=(s.W-pad*2-gap*(cols-1))/cols;
+    const ch=(s.H-pad*2-gap*(rows-1))/rows;
+    const labels=['PRIORIDADES','NOTAS RÁPIDAS','RECORDATORIO','POR HACER','IDEAS','COMPRAS'];
+    for(let r=0;r<rows;r++){
+      for(let col=0;col<cols;col++){
+        const idx=r*cols+col;
+        const x=(pad+col*(cw+gap))*S,y=(pad+r*(ch+gap))*S;
+        // Línea de corte exterior
+        c.save();
+        c.setLineDash([1.5*S,1.5*S]);
+        c.strokeStyle='#94a3b8';
+        c.lineWidth=0.3*S;
+        c.strokeRect(x,y,cw*S,ch*S);
+        c.restore();
+        // Cabecera de sticky note
+        c.fillStyle=s.col;
+        c.fillRect(x,y,cw*S,9*S);
+        c.fillStyle='#fff';
+        c.textAlign='left';
+        c.font=`700 ${3*S}px system-ui,sans-serif`;
+        c.fillText(labels[idx]||'NOTA',x+3*S,y+6*S);
+        // Líneas internas
+        c.strokeStyle='#e2e8f0';
+        c.lineWidth=0.25*S;
+        for(let ly=y+15*S;ly<y+ch*S-4*S;ly+=6.5*S){
+          c.beginPath();c.moveTo(x+3*S,ly);c.lineTo(x+cw*S-3*S,ly);c.stroke();
+        }
+      }
+    }
+  }
+
+  function blank(){}
+
+  const drawers={month,week,habit,notes,stickers,sticky,blank};
+
+  function traceShapePath(c,el,w,h){
+    c.beginPath();
+    if(el.kind==='rect'){
+      c.roundRect(-w/2,-h/2,w,h,Math.min(w,h)*0.08);
+    }else if(el.kind==='pill'){
+      c.roundRect(-w/2,-h/2,w,h,Math.min(w,h)/2);
+    }else if(el.kind==='circle'){
+      c.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);
+    }else if(el.kind==='star'){
+      const spikes=5,outer=Math.min(w,h)/2,inner=outer*0.45;
+      for(let i=0;i<spikes*2;i++){
+        const r=i%2===0?outer:inner;
+        const a=(i*Math.PI/spikes)-Math.PI/2;
+        const px=Math.cos(a)*r,py=Math.sin(a)*r;
+        i===0?c.moveTo(px,py):c.lineTo(px,py);
+      }
+      c.closePath();
+    }else if(el.kind==='heart'){
+      const top=-h*0.25;
+      c.moveTo(0,h*0.45);
+      c.bezierCurveTo(-w*0.55,h*0.1,-w*0.55,-h*0.45,0,top);
+      c.bezierCurveTo(w*0.55,-h*0.45,w*0.55,h*0.1,0,h*0.45);
+      c.closePath();
+    }
+  }
+
+  function drawUserElements(c,S,k,showSelection){
+    const list=getPageElements(k);
+    list.forEach(el=>{
+      const scale=(el.scale||100)/100;
+      const w=el.w*scale*S;
+      const h=el.h*scale*S;
+      c.save();
+      c.translate(el.x*S,el.y*S);
+      c.rotate((el.rot||0)*Math.PI/180);
+      c.globalAlpha=(el.alpha??100)/100;
+
+      if(el.kind==='image'&&el.img){
+        if(el.stickerOffset){
+          // Halo blanco tipo corte de sticker Cricut
+          c.save();
+          c.shadowColor='#ffffff';
+          c.shadowBlur=0;
+          const off=2.2*S;
+          for(let a=0;a<Math.PI*2;a+=Math.PI/6){
+            c.drawImage(el.img,-w/2+Math.cos(a)*off,-h/2+Math.sin(a)*off,w,h);
+          }
+          c.restore();
+        }
+        c.drawImage(el.img,-w/2,-h/2,w,h);
+      }else if(el.kind==='text'){
+        const fs=Math.max(8,h*0.6);
+        c.font=`700 ${fs}px system-ui,sans-serif`;
+        c.textAlign='center';
+        c.textBaseline='middle';
+        if(el.stickerOffset){
+          c.lineJoin='round';
+          c.lineWidth=fs*0.22;
+          c.strokeStyle='#ffffff';
+          c.strokeText(el.text||'Texto',0,0);
+        }
+        if(el.strokeW>0){
+          c.lineJoin='round';
+          c.lineWidth=el.strokeW*S;
+          c.strokeStyle=el.stroke;
+          c.strokeText(el.text||'Texto',0,0);
+        }
+        c.fillStyle=el.fill;
+        c.fillText(el.text||'Texto',0,0);
+      }else{
+        if(el.stickerOffset){
+          traceShapePath(c,el,w+4*S,h+4*S);
+          c.fillStyle='#ffffff';
+          c.fill();
+        }
+        traceShapePath(c,el,w,h);
+        c.fillStyle=el.fill;
+        c.fill();
+        if(el.strokeW>0){
+          c.lineWidth=el.strokeW*S;
+          c.strokeStyle=el.stroke;
+          c.stroke();
+        }
+      }
+
+      if(showSelection&&el.id===selectedId){
+        c.globalAlpha=1;
+        c.setLineDash([4,4]);
+        c.strokeStyle='#2563eb';
+        c.lineWidth=1.5;
+        c.strokeRect(-w/2-4,-h/2-4,w+8,h+8);
+      }
+      c.restore();
+    });
+  }
+
+  function draw(c,S,s,k,opts={}){
+    const {transparentBg=false,showSelection=false}=opts;
+    c.clearRect(0,0,s.W*S,s.H*S);
+    if(!transparentBg){
+      c.fillStyle='#fff';
+      c.fillRect(0,0,s.W*S,s.H*S);
+      drawers[s.type](c,S,s,k);
+      drawCricutGuides(c,S,s);
+    }
+    drawUserElements(c,S,k,showSelection);
+  }
+
+  function syncUI(){
+    const list=getPageElements();
+    const box=$('layerList');
+    if(!list.length){
+      box.innerHTML='<div style="color:var(--soft);font-size:.8rem;text-align:center;padding:8px">Aún no hay elementos agregados</div>';
+    }else{
+      box.innerHTML=[...list].reverse().map(el=>`
+        <div class="layer-item ${el.id===selectedId?'active':''}" data-id="${el.id}">
+          <span>${el.label}</span>
+          <span style="opacity:.6">⋮⋮</span>
+        </div>
+      `).join('');
+      box.querySelectorAll('.layer-item').forEach(item=>{
+        item.onclick=()=>{selectedId=item.dataset.id;render();};
+      });
+    }
+
+    const sel=getSelected();
+    const props=$('props');
+    if(!sel){
+      props.style.display='none';
+      return;
+    }
+    props.style.display='flex';
+    $('elScale').value=sel.scale||100;
+    $('elRot').value=sel.rot||0;
+    $('elFill').value=sel.fill||'#ffd1e0';
+    $('elStroke').value=sel.stroke||'#e8467c';
+    $('elStrokeW').value=sel.strokeW??0.6;
+    $('elAlpha').value=sel.alpha??100;
+    $('elSticker').checked=!!sel.stickerOffset;
+    $('colorWrap').style.display=sel.kind==='image'?'none':'grid';
+    $('textWrap').style.display=sel.kind==='text'?'flex':'none';
+    if(sel.kind==='text')$('elText').value=sel.text||'';
+  }
+
+  function render(){
+    const s=st(),n=count(s);
+    if(page>=n)page=n-1;
+    if(page<0)page=0;
+    const S=4;
+    cv.width=Math.round(s.W*S);
+    cv.height=Math.round(s.H*S);
+    draw(ctx,S,s,page,{showSelection:true});
+    $('pg').textContent=`Página ${page+1} de ${n}`;
+    $('prev').disabled=page===0;
+    $('next').disabled=page>=n-1;
+    syncUI();
+  }
+
+  // Añadir formas o texto
+  document.querySelectorAll('[data-add]').forEach(btn=>{
+    btn.onclick=()=>{
+      const kind=btn.dataset.add;
+      const s=st();
+      const labels={rect:'Cuadro',circle:'Círculo',star:'Estrella',heart:'Corazón',pill:'Etiqueta',text:'Texto'};
+      const el={
+        id:'el_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+        kind,
+        label:labels[kind]||'Forma',
+        x:s.W/2,
+        y:s.H/2,
+        w:kind==='pill'?65:kind==='text'?70:42,
+        h:kind==='pill'?24:kind==='text'?16:42,
+        scale:100,
+        rot:0,
+        fill:kind==='text'?'#1f2a44':'#ffd1e0',
+        stroke:s.col,
+        strokeW:kind==='text'?0:0.6,
+        alpha:100,
+        stickerOffset:false,
+        text:kind==='text'?'¡Mi Sticker!':''
+      };
+      getPageElements().push(el);
+      selectedId=el.id;
+      render();
+    };
+  });
+
+  // Subir imágenes del usuario
+  $('upload').onchange=e=>{
+    const files=Array.from(e.target.files||[]);
+    const s=st();
+    files.forEach((file,idx)=>{
+      const reader=new FileReader();
+      reader.onload=ev=>{
+        const img=new Image();
+        img.onload=()=>{
+          const ratio=img.width/img.height||1;
+          const baseW=55;
+          const el={
+            id:'img_'+Date.now()+'_'+idx,
+            kind:'image',
+            label:file.name.slice(0,22),
+            x:s.W/2+(idx*6),
+            y:s.H/2+(idx*6),
+            w:baseW,
+            h:baseW/ratio,
+            scale:100,
+            rot:0,
+            alpha:100,
+            stickerOffset:true,
+            img
+          };
+          getPageElements().push(el);
+          selectedId=el.id;
+          render();
+        };
+        img.src=ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value='';
+  };
+
+  // Controles de edición de elemento seleccionado
+  $('elText').oninput=e=>{const el=getSelected();if(el){el.text=e.target.value;el.label=el.text.slice(0,20)||'Texto';render();}};
+  $('elScale').oninput=e=>{const el=getSelected();if(el){el.scale=+e.target.value;render();}};
+  $('elRot').oninput=e=>{const el=getSelected();if(el){el.rot=+e.target.value;render();}};
+  $('elFill').oninput=e=>{const el=getSelected();if(el){el.fill=e.target.value;render();}};
+  $('elStroke').oninput=e=>{const el=getSelected();if(el){el.stroke=e.target.value;render();}};
+  $('elStrokeW').oninput=e=>{const el=getSelected();if(el){el.strokeW=+e.target.value;render();}};
+  $('elAlpha').oninput=e=>{const el=getSelected();if(el){el.alpha=+e.target.value;render();}};
+  $('elSticker').onchange=e=>{const el=getSelected();if(el){el.stickerOffset=e.target.checked;render();}};
+
+  $('dupEl').onclick=()=>{
+    const el=getSelected();
+    if(!el)return;
+    const copy={...el,id:'copy_'+Date.now(),x:el.x+8,y:el.y+8,label:el.label+' (copia)'};
+    getPageElements().push(copy);
+    selectedId=copy.id;
+    render();
+  };
+
+  $('frontEl').onclick=()=>{
+    const list=getPageElements();
+    const idx=list.findIndex(el=>el.id===selectedId);
+    if(idx>-1){
+      const [item]=list.splice(idx,1);
+      list.push(item);
+      render();
+    }
+  };
+
+  $('delEl').onclick=()=>{
+    const list=getPageElements();
+    const idx=list.findIndex(el=>el.id===selectedId);
+    if(idx>-1){
+      list.splice(idx,1);
+      selectedId=null;
+      render();
+    }
+  };
+
+  // Interacción directa con el mouse / dedo en el canvas
+  function getCanvasMM(evt){
+    const rect=cv.getBoundingClientRect();
+    const s=st();
+    const clientX=evt.touches?evt.touches[0].clientX:evt.clientX;
+    const clientY=evt.touches?evt.touches[0].clientY:evt.clientY;
+    return {
+      x:((clientX-rect.left)/rect.width)*s.W,
+      y:((clientY-rect.top)/rect.height)*s.H
+    };
+  }
+
+  cv.addEventListener('pointerdown',evt=>{
+    const pt=getCanvasMM(evt);
+    const list=getPageElements();
+    let hit=null;
+    for(let i=list.length-1;i>=0;i--){
+      const el=list[i];
+      const sc=(el.scale||100)/100;
+      const hw=(el.w*sc)/2,hh=(el.h*sc)/2;
+      if(Math.abs(pt.x-el.x)<=hw&&Math.abs(pt.y-el.y)<=hh){
+        hit=el;
+        break;
+      }
+    }
+    selectedId=hit?hit.id:null;
+    if(hit){
+      dragging=true;
+      dragOffX=pt.x-hit.x;
+      dragOffY=pt.y-hit.y;
+      cv.setPointerCapture(evt.pointerId);
+    }
+    render();
+  });
+
+  cv.addEventListener('pointermove',evt=>{
+    if(!dragging)return;
+    const el=getSelected();
+    if(!el)return;
+    const pt=getCanvasMM(evt);
+    el.x=+(pt.x-dragOffX).toFixed(1);
+    el.y=+(pt.y-dragOffY).toFixed(1);
+    render();
+  });
+
+  cv.addEventListener('pointerup',()=>{dragging=false;});
+
+  cv.addEventListener('wheel',evt=>{
+    const el=getSelected();
+    if(!el)return;
+    evt.preventDefault();
+    const delta=evt.deltaY<0?5:-5;
+    el.scale=Math.min(300,Math.max(10,(el.scale||100)+delta));
+    render();
+  },{passive:false});
+
+  ['type','paper','year','m0','name','mon','col','ns','cricutMarks'].forEach(id=>{
+    $(id).addEventListener('input',()=>{
+      if(id==='type'||id==='paper')page=0;
+      render();
+    });
+  });
+
+  $('prev').onclick=()=>{page--;selectedId=null;render();};
+  $('next').onclick=()=>{page++;selectedId=null;render();};
+
+  function save(blob,filename){
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+
+  // Exportar PNG completo (300 DPI)
+  $('png').onclick=()=>{
+    const s=st(),S=300/25.4;
+    const o=document.createElement('canvas');
+    o.width=Math.round(s.W*S);
+    o.height=Math.round(s.H*S);
+    draw(o.getContext('2d'),S,s,page,{transparentBg:false,showSelection:false});
+    o.toBlob(b=>b&&save(b,`diseno-pagina-${page+1}.png`),'image/png');
+  };
+
+  // Exportar PNG transparente para Cricut Print Then Cut
+  $('pngTrans').onclick=()=>{
+    const s=st(),S=300/25.4;
+    const o=document.createElement('canvas');
+    o.width=Math.round(s.W*S);
+    o.height=Math.round(s.H*S);
+    draw(o.getContext('2d'),S,s,page,{transparentBg:true,showSelection:false});
+    o.toBlob(b=>b&&save(b,`cricut-stickers-pagina-${page+1}.png`),'image/png');
+  };
+
+  // Exportar SVG vectorial para corte en Cricut Design Space
+  $('svgCut').onclick=()=>{
+    const s=st();
+    const list=getPageElements(page);
+    const shapesSvg=list.map(el=>{
+      const sc=(el.scale||100)/100;
+      const w=(el.w*sc).toFixed(2),h=(el.h*sc).toFixed(2);
+      const tf=`translate(${el.x} ${el.y}) rotate(${el.rot||0})`;
+      const stroke=el.stroke||'#e8467c';
+      const fill=el.fill||'none';
+      if(el.kind==='rect'||el.kind==='pill'){
+        const rx=el.kind==='pill'?(Math.min(w,h)/2).toFixed(2):(Math.min(w,h)*0.08).toFixed(2);
+        return `<rect x="${(-w/2).toFixed(2)}" y="${(-h/2).toFixed(2)}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${el.strokeW||0.5}" transform="${tf}"/>`;
+      }
+      if(el.kind==='circle'){
+        return `<ellipse cx="0" cy="0" rx="${(w/2).toFixed(2)}" ry="${(h/2).toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="${el.strokeW||0.5}" transform="${tf}"/>`;
+      }
+      if(el.kind==='text'){
+        return `<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-weight="bold" font-size="${(h*0.6).toFixed(2)}" fill="${fill}" transform="${tf}">${(el.text||'').replace(/[<>&]/g,'')}</text>`;
+      }
+      return `<rect x="${(-w/2).toFixed(2)}" y="${(-h/2).toFixed(2)}" width="${w}" height="${h}" fill="none" stroke="${stroke}" stroke-width="0.5" transform="${tf}"/>`;
+    }).join('\n  ');
+
+    const svg=`<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${s.W}mm" height="${s.H}mm" viewBox="0 0 ${s.W} ${s.H}">
+  ${shapesSvg}
+</svg>`;
+    save(new Blob([svg],{type:'image/svg+xml'}),`cricut-corte-pagina-${page+1}.svg`);
+  };
+
+  // Exportar PDF multipágina
+  $('pdf').onclick=async ()=>{
+    const btn=$('pdf'),orig=btn.textContent;
+    btn.disabled=true;btn.textContent='Generando PDF...';
+    await new Promise(r=>setTimeout(r,20));
+    try{
+      const s=st(),n=count(s),S=150/25.4;
+      const imgs=[];
+      const o=document.createElement('canvas');
+      o.width=Math.round(s.W*S);
+      o.height=Math.round(s.H*S);
+      const octx=o.getContext('2d');
+      for(let k=0;k<n;k++){
+        draw(octx,S,s,k,{transparentBg:false,showSelection:false});
+        const b=atob(o.toDataURL('image/jpeg',0.92).split(',')[1]);
+        const u=new Uint8Array(b.length);
+        for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+        imgs.push(u);
+      }
+      const en=new TextEncoder(),parts=[],off=[];
+      let pos=0;
+      const pw=(s.W/25.4*72).toFixed(2),ph=(s.H/25.4*72).toFixed(2);
+      function w(x){const u=typeof x==='string'?en.encode(x):x;parts.push(u);pos+=u.length;}
+      w('%PDF-1.4\n');
+      off[1]=pos;w('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');
+      const kids=imgs.map((_,i)=>`${3+3*i} 0 R`).join(' ');
+      off[2]=pos;w(`2 0 obj<</Type/Pages/Kids[${kids}]/Count ${n}>>endobj\n`);
+      imgs.forEach((j,i)=>{
+        const p=3+3*i,ct=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+        off[p]=pos;w(`${p} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</Im0 ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>endobj\n`);
+        off[p+1]=pos;w(`${p+1} 0 obj<</Length ${ct.length}>>stream\n${ct}\nendstream endobj\n`);
+        off[p+2]=pos;w(`${p+2} 0 obj<</Type/XObject/Subtype/Image/Width ${o.width}/Height ${o.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`);
+        w(j);w('\nendstream endobj\n');
+      });
+      const total=3+3*n,xp=pos;
+      w(`xref\n0 ${total}\n0000000000 65535 f \n`);
+      for(let q=1;q<total;q++)w(String(off[q]).padStart(10,'0')+' 00000 n \n');
+      w(`trailer<</Size ${total}/Root 1 0 R>>\nstartxref\n${xp}\n%%EOF`);
+      save(new Blob(parts,{type:'application/pdf'}),`proyecto-${s.type}-${s.y}.pdf`);
+    }finally{
+      btn.disabled=false;btn.textContent=orig;
+    }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
