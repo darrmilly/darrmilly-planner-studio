@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estudio de bloques y diseños — Darrmilly Studio</title>
+<title>Estudio de sticky notes y bloques — Darrmilly Studio</title>
 <style>
 :root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c;--canvas-bg:#d6dcd8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827;--canvas-bg:#232c3d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:20}
-.nav-inner{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nav-inner{max-width:1380px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none}
 .brand span{color:var(--pink)}
 .nav-links{display:flex;flex-wrap:wrap;gap:6px}
@@ -18,17 +18,17 @@ nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);paddin
 .nav-links a:hover{color:var(--ink);background:var(--bg)}
 .nav-links a.active{background:var(--pink);color:#fff}
 
-.toolbar{max-width:1360px;margin:10px auto 0;padding:8px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.toolbar{max-width:1380px;margin:10px auto 0;padding:8px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tool-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pill-btn{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.82rem;font-weight:600;cursor:pointer}
 .pill-btn.active{background:var(--pink);color:#fff;border-color:var(--pink)}
 .btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.84rem}
 .btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
 
-.workspace{max-width:1360px;margin:12px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
-.canvas-area{background:var(--canvas-bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;min-height:540px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+.workspace{max-width:1380px;margin:12px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+.canvas-area{background:var(--canvas-bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;min-height:560px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
 
-.sheet{background:#fff;color:#1f2a44;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:14px;display:grid;gap:10px;transition:width .2s ease}
+.sheet{background:#fff;color:#1f2a44;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:16px;display:grid;gap:10px;transition:width .2s ease}
 .sheet.a4-land{width:760px;min-height:536px}
 .sheet.a4-port{width:540px;min-height:760px}
 .sheet.letter-land{width:760px;min-height:587px}
@@ -44,22 +44,23 @@ nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);paddin
 .side-panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .side-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
 .badge{background:rgba(232,70,124,.14);color:var(--pink);font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:999px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tab-btn{padding:7px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:.82rem;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tab-btn{padding:7px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:.78rem;cursor:pointer}
 .tab-btn.active{background:var(--pink);color:#fff;border-color:var(--pink)}
 
-.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:210px;overflow-y:auto;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.asset-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;text-align:center;font-size:.72rem;font-weight:600}
+.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:220px;overflow-y:auto;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.asset-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:70px;text-align:center;font-size:.7rem;font-weight:600}
 .asset-card:hover{border-color:var(--pink)}
-.asset-card img{max-width:100%;max-height:42px;object-fit:contain}
-.asset-emoji{font-size:1.35rem;line-height:1}
+.asset-card img{max-width:100%;max-height:46px;object-fit:contain}
+.asset-empty-msg{grid-column:1 / -1;text-align:center;color:var(--soft);font-size:.78rem;padding:18px 8px}
 
 label{font-size:.8rem;color:var(--soft);display:flex;flex-direction:column;gap:4px}
-input,select,textarea{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;width:100%}
-input[type=color]{padding:2px;height:36px}
+input,select,textarea{padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;width:100%}
+input[type=color]{padding:2px;height:34px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .status{font-size:.78rem;color:var(--soft);min-height:18px}
 @media (max-width:920px){.workspace{grid-template-columns:1fr}.sheet{width:100%!important;min-height:420px!important}}
+@media print{nav.top-nav,.toolbar,.side-panel,.status{display:none!important}.canvas-area{padding:0;background:#fff;border:0}.sheet{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -83,6 +84,7 @@ input[type=color]{padding:2px;height:36px}
     <button type="button" class="pill-btn" id="resetBtn">Reiniciar hoja</button>
   </div>
   <div class="tool-group">
+    <button type="button" class="btn g" id="printBtn">Imprimir / PDF</button>
     <button type="button" class="btn g" id="saveTallerBtn">Guardar en mi taller</button>
     <button type="button" class="btn" id="exportPngBtn">Descargar PNG</button>
   </div>
@@ -101,21 +103,22 @@ input[type=color]{padding:2px;height:36px}
 
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="designs">Mis diseños</button>
-      <button type="button" class="tab-btn" data-tab="edit">Editar bloque</button>
+      <button type="button" class="tab-btn" data-tab="edit">Bloque</button>
+      <button type="button" class="tab-btn" data-tab="layout">Hoja / Margen</button>
     </div>
 
     <div id="tabDesigns">
-      <label>Insertar rápido en el bloque seleccionado</label>
+      <label>Toca un diseño para insertarlo en el bloque</label>
       <div class="asset-grid" id="assetGrid"></div>
       <div style="margin-top:8px">
-        <label>Subir diseño desde tu equipo
-          <input type="file" id="quickUpload" accept="image/*">
+        <label>Guardar diseño en tu taller y aquí
+          <input type="file" id="saveToLibraryInput" accept="image/*" multiple>
         </label>
       </div>
     </div>
 
     <div id="tabEdit" style="display:none;flex-direction:column;gap:8px">
-      <label>Texto o título
+      <label>Texto o nota
         <textarea id="slotText" rows="3" placeholder="Escribe una nota, título o frase..."></textarea>
       </label>
       <div class="two">
@@ -131,32 +134,44 @@ input[type=color]{padding:2px;height:36px}
       </div>
     </div>
 
-    <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:2px 0">
-
-    <label>Tamaño de hoja
-      <select id="sizeSelect">
-        <option value="a4-land" selected>A4 Landscape</option>
-        <option value="a4-port">A4 Portrait</option>
-        <option value="letter-land">Letter Landscape</option>
-        <option value="letter-port">Letter Portrait</option>
-      </select>
-    </label>
-
-    <div class="two">
-      <label>Columnas <input type="number" id="colsInput" min="1" max="6" value="3"></label>
-      <label>Filas <input type="number" id="rowsInput" min="1" max="6" value="2"></label>
+    <div id="tabLayout" style="display:none;flex-direction:column;gap:8px">
+      <label>Tamaño de hoja
+        <select id="sizeSelect">
+          <option value="a4-land" selected>A4 Landscape</option>
+          <option value="a4-port">A4 Portrait</option>
+          <option value="letter-land">Letter Landscape</option>
+          <option value="letter-port">Letter Portrait</option>
+        </select>
+      </label>
+      <div class="two">
+        <label>Columnas <input type="number" id="colsInput" min="1" max="6" value="3"></label>
+        <label>Filas <input type="number" id="rowsInput" min="1" max="6" value="2"></label>
+      </div>
+      <div class="two">
+        <label>Margen hoja (px) <input type="number" id="outerPad" min="0" max="60" value="16"></label>
+        <label>Espacio bloques (px) <input type="number" id="gapPad" min="0" max="40" value="10"></label>
+      </div>
+      <label>Relleno interno bloque (px)
+        <input type="number" id="innerPad" min="4" max="40" value="12">
+      </label>
     </div>
 
-    <div class="status" id="statusMsg">Haz clic en un bloque para editarlo.</div>
+    <div class="status" id="statusMsg">Listo para diseñar.</div>
   </div>
 </div>
 
 <script>
 (function(){
+  var DB_NAME = 'DarrmillyStudioDB';
+  var STORE_NAME = 'designs';
+
   var sheet = document.getElementById('sheet');
   var sizeSelect = document.getElementById('sizeSelect');
   var colsInput = document.getElementById('colsInput');
   var rowsInput = document.getElementById('rowsInput');
+  var outerPad = document.getElementById('outerPad');
+  var gapPad = document.getElementById('gapPad');
+  var innerPad = document.getElementById('innerPad');
   var slotTitle = document.getElementById('slotTitle');
   var slotText = document.getElementById('slotText');
   var slotBg = document.getElementById('slotBg');
@@ -167,26 +182,103 @@ input[type=color]{padding:2px;height:36px}
   var assetGrid = document.getElementById('assetGrid');
 
   var pastel = ['#fff9db','#ffe3ec','#e6fcf5','#edf2ff','#f3f0ff','#fff4e6'];
-  var quickPresets = [
-    { label: 'Título', text: 'TÍTULO', fontSize: 26 },
-    { label: 'Cita', text: '“Cada paso cuenta”', fontSize: 20 },
-    { label: 'Fecha', text: 'Hoy • Notas', fontSize: 16 },
-    { label: 'Lista', text: '• \n• \n• ', fontSize: 16 },
-    { label: 'Flor', emoji: '🌸' },
-    { label: 'Estrella', emoji: '⭐' },
-    { label: 'Corazón', emoji: '💖' },
-    { label: 'Luna', emoji: '🌙' },
-    { label: 'Café', emoji: '☕' },
-    { label: 'Fresa', emoji: '🍓' },
-    { label: 'Moño', emoji: '🎀' },
-    { label: 'Chispa', emoji: '✨' }
-  ];
-
-  var savedTallerImages = [];
-  var state = { sizeKey: 'a4-land', cols: 3, rows: 2, selected: 0, slots: [] };
+  var myDesigns = [];
+  var state = {
+    sizeKey: 'a4-land',
+    cols: 3,
+    rows: 2,
+    outerPad: 16,
+    gapPad: 10,
+    innerPad: 12,
+    selected: 0,
+    slots: []
+  };
   var history = [];
   var future = [];
   var layoutLocked = false;
+
+  function openDB(cb){
+    var req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function(e){
+      var d = e.target.result;
+      if(!d.objectStoreNames.contains(STORE_NAME)){
+        d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = function(e){ cb(e.target.result); };
+  }
+
+  function loadDesignsFromTaller(){
+    openDB(function(db){
+      var tx = db.transaction(STORE_NAME, 'readonly');
+      var r = tx.objectStore(STORE_NAME).getAll();
+      r.onsuccess = function(){
+        var all = (r.result || []).sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+        myDesigns = all.filter(function(it){
+          return it.dataUrl && (it.dataUrl.startsWith('data:image/') || it.dataUrl.startsWith('data:image/svg+xml'));
+        });
+        renderAssetLibrary();
+      };
+    });
+  }
+
+  function saveDesignToTaller(fileName, dataUrl, cb){
+    openDB(function(db){
+      var tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put({
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        createdAt: Date.now(),
+        name: fileName,
+        category: 'Sticky notes',
+        fav: false,
+        dataUrl: dataUrl
+      });
+      tx.oncomplete = function(){ if(cb) cb(); };
+    });
+  }
+
+  function renderAssetLibrary(){
+    assetGrid.innerHTML = '';
+    if(!myDesigns.length){
+      assetGrid.innerHTML = '<div class="asset-empty-msg">No hay diseños cargados aún.<br>Sube tus imágenes aquí o en Mi taller.</div>';
+      return;
+    }
+    myDesigns.forEach(function(item){
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'asset-card';
+      card.title = 'Insertar ' + item.name;
+      var im = document.createElement('img');
+      im.src = item.dataUrl;
+      im.alt = item.name;
+      var cap = document.createElement('span');
+      cap.textContent = item.name.slice(0, 11);
+      card.appendChild(im);
+      card.appendChild(cap);
+      card.addEventListener('click', function(){
+        snapshot();
+        state.slots[state.selected].img = item.dataUrl;
+        render();
+        statusMsg.textContent = 'Insertado "' + item.name + '" en Bloque ' + (state.selected + 1) + '.';
+      });
+      assetGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById('saveToLibraryInput').addEventListener('change', function(){
+    var files = Array.prototype.slice.call(this.files || []);
+    files.forEach(function(file){
+      var reader = new FileReader();
+      reader.onload = function(ev){
+        saveDesignToTaller(file.name, ev.target.result, function(){
+          loadDesignsFromTaller();
+          statusMsg.textContent = 'Guardado "' + file.name + '" en tu taller.';
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+    this.value = '';
+  });
 
   function makeSlots(count){
     var arr = [];
@@ -211,81 +303,6 @@ input[type=color]{padding:2px;height:36px}
     if(state.selected >= needed) state.selected = 0;
   }
 
-  function loadTallerAssets(){
-    var req = indexedDB.open('DarrmillyStudioDB', 1);
-    req.onupgradeneeded = function(e){
-      var d = e.target.result;
-      if(!d.objectStoreNames.contains('designs')){
-        d.createObjectStore('designs', { keyPath: 'id' });
-      }
-    };
-    req.onsuccess = function(e){
-      var db = e.target.result;
-      var tx = db.transaction('designs', 'readonly');
-      var storeReq = tx.objectStore('designs').getAll();
-      storeReq.onsuccess = function(){
-        savedTallerImages = (storeReq.result || []).filter(function(it){
-          return it.dataUrl && (it.dataUrl.startsWith('data:image/') || it.dataUrl.startsWith('data:image/svg+xml'));
-        });
-        renderAssetLibrary();
-      };
-    };
-  }
-
-  function renderAssetLibrary(){
-    assetGrid.innerHTML = '';
-
-    savedTallerImages.forEach(function(item){
-      var card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'asset-card';
-      card.title = 'Insertar ' + item.name;
-      var im = document.createElement('img');
-      im.src = item.dataUrl;
-      im.alt = item.name;
-      var cap = document.createElement('span');
-      cap.textContent = item.name.slice(0, 10);
-      card.appendChild(im);
-      card.appendChild(cap);
-      card.addEventListener('click', function(){
-        snapshot();
-        state.slots[state.selected].img = item.dataUrl;
-        render();
-        statusMsg.textContent = 'Diseño "' + item.name + '" insertado en Bloque ' + (state.selected + 1) + '.';
-      });
-      assetGrid.appendChild(card);
-    });
-
-    quickPresets.forEach(function(pr){
-      var card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'asset-card';
-      if(pr.emoji){
-        var em = document.createElement('span');
-        em.className = 'asset-emoji';
-        em.textContent = pr.emoji;
-        card.appendChild(em);
-      }
-      var cap = document.createElement('span');
-      cap.textContent = pr.label;
-      card.appendChild(cap);
-      card.addEventListener('click', function(){
-        snapshot();
-        var s = state.slots[state.selected];
-        if(pr.emoji){
-          s.text = (s.text ? s.text + ' ' : '') + pr.emoji;
-          s.fontSize = Math.max(s.fontSize, 26);
-        } else if(pr.text){
-          s.text = pr.text;
-          s.fontSize = pr.fontSize || 18;
-        }
-        render();
-        statusMsg.textContent = 'Elemento "' + pr.label + '" agregado al Bloque ' + (state.selected + 1) + '.';
-      });
-      assetGrid.appendChild(card);
-    });
-  }
-
   function syncPanel(){
     ensureCount();
     var s = state.slots[state.selected];
@@ -294,12 +311,17 @@ input[type=color]{padding:2px;height:36px}
     slotBg.value = s.bg;
     slotFg.value = s.fg;
     slotSize.value = s.fontSize;
+    outerPad.value = state.outerPad;
+    gapPad.value = state.gapPad;
+    innerPad.value = state.innerPad;
     badge.textContent = sizeSelect.options[sizeSelect.selectedIndex].text;
   }
 
   function render(){
     ensureCount();
     sheet.className = 'sheet ' + state.sizeKey;
+    sheet.style.padding = state.outerPad + 'px';
+    sheet.style.gap = state.gapPad + 'px';
     sheet.style.gridTemplateColumns = 'repeat(' + state.cols + ', 1fr)';
     sheet.style.gridTemplateRows = 'repeat(' + state.rows + ', minmax(170px, 1fr))';
     sheet.innerHTML = '';
@@ -311,6 +333,7 @@ input[type=color]{padding:2px;height:36px}
       div.className = 'slot' + (i === state.selected ? ' selected' : '');
       div.style.backgroundColor = item.bg;
       div.style.color = item.fg;
+      div.style.padding = state.innerPad + 'px';
 
       var hasContent = !!(item.text.trim() || item.img);
       if(!hasContent){
@@ -361,6 +384,7 @@ input[type=color]{padding:2px;height:36px}
       var tab = this.getAttribute('data-tab');
       document.getElementById('tabDesigns').style.display = tab === 'designs' ? 'block' : 'none';
       document.getElementById('tabEdit').style.display = tab === 'edit' ? 'flex' : 'none';
+      document.getElementById('tabLayout').style.display = tab === 'layout' ? 'flex' : 'none';
     });
   });
 
@@ -369,27 +393,20 @@ input[type=color]{padding:2px;height:36px}
     colsInput.disabled = layoutLocked;
     rowsInput.disabled = layoutLocked;
     sizeSelect.disabled = layoutLocked;
+    outerPad.disabled = layoutLocked;
+    gapPad.disabled = layoutLocked;
+    innerPad.disabled = layoutLocked;
     this.textContent = layoutLocked ? 'Edit Layout: Off' : 'Edit Layout: On';
     this.classList.toggle('active', !layoutLocked);
-  });
-
-  document.getElementById('quickUpload').addEventListener('change', function(){
-    var f = this.files[0];
-    if(!f) return;
-    snapshot();
-    var reader = new FileReader();
-    reader.onload = function(ev){
-      state.slots[state.selected].img = ev.target.result;
-      render();
-      statusMsg.textContent = 'Imagen subida al Bloque ' + (state.selected + 1) + '.';
-    };
-    reader.readAsDataURL(f);
-    this.value = '';
   });
 
   sizeSelect.addEventListener('change', function(){ snapshot(); state.sizeKey = this.value; render(); });
   colsInput.addEventListener('input', function(){ snapshot(); state.cols = Math.min(6, Math.max(1, parseInt(this.value, 10) || 1)); render(); });
   rowsInput.addEventListener('input', function(){ snapshot(); state.rows = Math.min(6, Math.max(1, parseInt(this.value, 10) || 1)); render(); });
+  outerPad.addEventListener('input', function(){ snapshot(); state.outerPad = Math.max(0, parseInt(this.value, 10) || 0); render(); });
+  gapPad.addEventListener('input', function(){ snapshot(); state.gapPad = Math.max(0, parseInt(this.value, 10) || 0); render(); });
+  innerPad.addEventListener('input', function(){ snapshot(); state.innerPad = Math.max(4, parseInt(this.value, 10) || 12); render(); });
+
   slotText.addEventListener('input', function(){ state.slots[state.selected].text = this.value; render(); });
   slotBg.addEventListener('input', function(){ state.slots[state.selected].bg = this.value; render(); });
   slotFg.addEventListener('input', function(){ state.slots[state.selected].fg = this.value; render(); });
@@ -411,6 +428,10 @@ input[type=color]{padding:2px;height:36px}
     history.push(JSON.stringify(state));
     state = JSON.parse(future.pop());
     render();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){
+    window.print();
   });
 
   function renderToDataUrl(cb){
@@ -436,7 +457,7 @@ input[type=color]{padding:2px;height:36px}
     renderToDataUrl(function(url){
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'estudio-darrmilly.png';
+      a.download = 'sticky-notes-darrmilly.png';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -447,35 +468,17 @@ input[type=color]{padding:2px;height:36px}
   document.getElementById('saveTallerBtn').addEventListener('click', function(){
     statusMsg.textContent = 'Guardando en Mi taller...';
     renderToDataUrl(function(dataUrl){
-      var req = indexedDB.open('DarrmillyStudioDB', 1);
-      req.onupgradeneeded = function(e){
-        var d = e.target.result;
-        if(!d.objectStoreNames.contains('designs')){
-          d.createObjectStore('designs', { keyPath: 'id' });
-        }
-      };
-      req.onsuccess = function(e){
-        var db = e.target.result;
-        var tx = db.transaction('designs', 'readwrite');
-        tx.objectStore('designs').put({
-          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          createdAt: Date.now(),
-          name: 'Hoja-' + state.sizeKey + '-' + new Date().toISOString().slice(0, 10) + '.png',
-          category: 'Sticky notes',
-          fav: false,
-          dataUrl: dataUrl
-        });
-        tx.oncomplete = function(){
-          loadTallerAssets();
-          statusMsg.textContent = 'Guardado en Mi taller de diseños.';
-        };
-      };
+      var fname = 'StickyNotes-' + state.sizeKey + '-' + new Date().toISOString().slice(0, 10) + '.png';
+      saveDesignToTaller(fname, dataUrl, function(){
+        loadDesignsFromTaller();
+        statusMsg.textContent = 'Guardado en Mi taller de diseños.';
+      });
     });
   });
 
   state.slots = makeSlots(state.cols * state.rows);
   render();
-  loadTallerAssets();
+  loadDesignsFromTaller();
 })();
 </script>
 </body>
