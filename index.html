@@ -3,52 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi taller de diseños — Darrmilly Studio</title>
+<title>Editor de planner — Darrmilly Studio</title>
 <style>
-:root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c;box-sizing:border-box}
+:root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c;--accent:#e8467c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:20}
 .nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
+.brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none}
 .brand span{color:var(--pink)}
 .nav-links{display:flex;flex-wrap:wrap;gap:6px}
-.nav-links a{text-decoration:none;color:var(--soft);font-size:.86rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent;transition:all .15s}
+.nav-links a{text-decoration:none;color:var(--soft);font-size:.86rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
 .nav-links a:hover{color:var(--ink);background:var(--bg)}
 .nav-links a.active{background:var(--pink);color:#fff}
-header{max-width:1200px;margin:0 auto;padding:24px 16px 12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-h1{font-size:1.8rem;margin:0}
-p.sub{color:var(--soft);margin:4px 0 0;font-size:.95rem}
-.container{max-width:1200px;margin:0 auto;padding:0 16px 40px}
-.filters{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
-.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:600;color:var(--soft);cursor:pointer;white-space:nowrap;text-decoration:none}
-.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.search-bar{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:.9rem;margin-bottom:16px}
-.banner-info{background:rgba(232,70,124,0.08);border:1.5px dashed var(--pink);border-radius:12px;padding:12px 16px;font-size:.85rem;color:var(--soft);margin-bottom:20px}
-.empty-hero{background:#1a2e26;background-image:linear-gradient(#244237 1px,transparent 1px),linear-gradient(90deg,#244237 1px,transparent 1px);background-size:24px 24px;border-radius:16px;padding:60px 20px;text-align:center;color:#fff}
-.empty-hero h2{font-size:1.6rem;margin:0 0 8px;font-weight:800}
-.empty-hero p{color:#a3c7b8;margin:0 0 20px;font-size:.95rem}
-.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
+header{max-width:1200px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:1.5rem;margin:0}
+.app{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 310px;gap:16px}
+.stage{background:#d8e3e0;border-radius:14px;padding:18px;display:grid;place-items:start center}
+.sheet{width:100%;max-width:740px;background:#fff;color:#1f2a44;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.sheet-top{height:10px;background:var(--accent)}
+.sheet-body{padding:20px 24px 24px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.head-left{display:flex;align-items:center;gap:12px}
+.header-img{max-width:64px;max-height:64px;object-fit:contain;border-radius:8px;display:none}
+.month-title{font-size:2rem;font-weight:800;margin:0;line-height:1.1;color:#1f2a44}
+.year-sub{color:#5b6785;font-size:.95rem;margin-top:2px}
+.planner-tag{color:#5b6785;font-size:.9rem;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1.5px solid #d9e0ea;border-left:1.5px solid #d9e0ea}
+.dow{background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;text-align:center;padding:7px 4px;border-right:1.5px solid var(--accent)}
+.day{min-height:88px;padding:6px 8px;border-right:1.5px solid #d9e0ea;border-bottom:1.5px solid #d9e0ea;font-size:.85rem;font-weight:600;color:#1f2a44;background:#fff;display:flex;flex-direction:column;gap:4px}
+.day.muted{background:#f7f9fb;color:#9aa6bc}
+.day-note{width:100%;border:0;background:transparent;font:400 .76rem/1.25 system-ui,sans-serif;color:#1f2a44;resize:none;padding:0;min-height:48px;outline:none}
+.day-note:focus{background:#fff8fb;border-radius:4px;padding:2px}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:start}
+label{font-size:.82rem;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit;color:inherit}
+input,select{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+input[type=color]{padding:2px;height:38px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
 .btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:12px}
-.card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.thumb{height:150px;background:var(--bg);border-radius:8px;display:grid;place-items:center;overflow:hidden;font-size:.82rem;color:var(--soft)}
-.thumb img{max-width:100%;max-height:100%;object-fit:contain}
-.card-title{font-weight:700;font-size:.95rem;word-break:break-word}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--soft)}
-.meta select{padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.78rem}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
+.status{font-size:.8rem;color:var(--soft);min-height:18px}
+@media (max-width:820px){.app{grid-template-columns:1fr}.day{min-height:66px}}
+@media print{nav.top-nav,header,.panel,.status{display:none!important}.stage{padding:0;background:#fff}.sheet{box-shadow:none;max-width:100%}}
 </style>
 </head>
 <body>
-<nav class="top-nav" aria-label="Navegación del estudio">
+<nav class="top-nav">
   <div class="nav-inner">
     <a class="brand" href="index.html">Darrmilly <span>Studio</span></a>
     <div class="nav-links">
-      <a href="index.html" class="active">Mi taller de diseños</a>
-      <a href="planner.html">Planner</a>
+      <a href="index.html">Mi taller de diseños</a>
+      <a href="planner.html" class="active">Planner</a>
       <a href="stickers.html">Stickers</a>
       <a href="sticky-notes.html">Sticky notes</a>
     </div>
@@ -56,240 +62,246 @@ p.sub{color:var(--soft);margin:4px 0 0;font-size:.95rem}
 </nav>
 
 <header>
-  <div>
-    <h1>Mi taller de diseños</h1>
-    <p class="sub">Tu biblioteca de proyectos guardados</p>
-  </div>
-  <div>
-    <input type="file" id="fileInput" accept="image/*,.svg,.pdf" multiple hidden>
-    <button type="button" class="btn" id="addBtn">Agregar diseños</button>
+  <h1>Generador de planner</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn g" id="saveToStudio" type="button">Guardar en mi taller</button>
+    <button class="btn g" id="expPng" type="button">Descargar esta página (PNG)</button>
+    <button class="btn" id="expPdf" type="button">Descargar planner completo (PDF)</button>
   </div>
 </header>
 
-<div class="container">
-  <div class="filters" id="filters">
-    <button type="button" class="chip active" data-filter="all">Todo (0)</button>
-    <button type="button" class="chip" data-filter="fav">Favoritos (0)</button>
-    <button type="button" class="chip" data-filter="Planners">Planners (0)</button>
-    <button type="button" class="chip" data-filter="Stickers">Stickers (0)</button>
-    <button type="button" class="chip" data-filter="Corte Cricut">Corte Cricut (0)</button>
+<div class="app">
+  <div class="stage">
+    <div class="sheet" id="sheet">
+      <div class="sheet-top"></div>
+      <div class="sheet-body">
+        <div class="sheet-head">
+          <div class="head-left">
+            <img id="headerImg" class="header-img" alt="Diseño del planner">
+            <div>
+              <h2 class="month-title" id="mTitle">Enero</h2>
+              <div class="year-sub" id="ySub">2027</div>
+            </div>
+          </div>
+          <div class="planner-tag" id="pName">Mi planner</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
   </div>
 
-  <input type="text" id="searchInput" class="search-bar" placeholder="Buscar por nombre, etiqueta o nota...">
-
-  <div class="banner-info">
-    Tus archivos se guardan en este navegador y este dispositivo, no en internet. Para usarlos en otro equipo, descárgalos desde cada diseño. Para Cricut, sube SVG o PNG.
+  <div class="panel">
+    <label>Color principal
+      <input id="accentColor" type="color" value="#e8467c">
+    </label>
+    <label>Tipo de página
+      <select id="pType">
+        <option value="monthly">Mensual (12 páginas)</option>
+        <option value="weekly">Semanal</option>
+        <option value="daily">Diario</option>
+      </select>
+    </label>
+    <label>Tamaño
+      <select id="pSize">
+        <option value="a5">A5 vertical</option>
+        <option value="letter">Carta vertical</option>
+        <option value="a4">A4 vertical</option>
+      </select>
+    </label>
+    <label>Año <input id="year" type="number" min="2020" max="2040" value="2027"></label>
+    <label>Mes de inicio
+      <select id="month"></select>
+    </label>
+    <label>Nombre del planner <input id="titleInput" type="text" value="Mi planner"></label>
+    <label>Agregar diseño o imagen
+      <input id="designImg" type="file" accept="image/*">
+    </label>
+    <button class="btn g" id="clearDesignImg" type="button">Quitar imagen</button>
+    <label style="flex-direction:row;align-items:center;gap:8px">
+      <input id="monStart" type="checkbox" checked style="width:auto"> La semana empieza en lunes
+    </label>
+    <div class="status" id="statusMsg"></div>
   </div>
-
-  <div class="empty-hero" id="emptyHero">
-    <h2>Empieza tu colección</h2>
-    <p>Sube tus planners, stickers y archivos de corte para tenerlos en un solo lugar.</p>
-    <button type="button" class="btn" id="emptyAddBtn">Agregar diseños</button>
-  </div>
-
-  <div class="grid" id="grid"></div>
 </div>
 
 <script>
 (function(){
-  var STORAGE_KEY = 'darrmilly_taller_items_v1';
-  var items = [];
-  var activeFilter = 'all';
-  var searchQuery = '';
+  var months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var mSel = document.getElementById('month');
+  months.forEach(function(name, i){
+    var opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = name;
+    mSel.appendChild(opt);
+  });
 
-  function load(){
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      items = raw ? JSON.parse(raw) : [];
-    } catch(e) {
-      items = [];
+  var dayNotes = {};
+  var headerDataUrl = '';
+
+  function setAccent(){
+    var col = document.getElementById('accentColor').value;
+    document.documentElement.style.setProperty('--accent', col);
+  }
+
+  function buildCal(){
+    setAccent();
+    var y = parseInt(document.getElementById('year').value, 10) || 2027;
+    var m = parseInt(mSel.value, 10) || 0;
+    var monFirst = document.getElementById('monStart').checked;
+    var pName = document.getElementById('titleInput').value.trim() || 'Mi planner';
+
+    document.getElementById('mTitle').textContent = months[m];
+    document.getElementById('ySub').textContent = y;
+    document.getElementById('pName').textContent = pName;
+
+    var imgEl = document.getElementById('headerImg');
+    if(headerDataUrl){
+      imgEl.src = headerDataUrl;
+      imgEl.style.display = 'block';
+    } else {
+      imgEl.removeAttribute('src');
+      imgEl.style.display = 'none';
     }
-  }
 
-  function save(){
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch(e) {
-      alert('El almacenamiento local del navegador está lleno. Intenta eliminar algún archivo grande.');
-    }
-  }
-
-  function guessCategory(name){
-    var lower = name.toLowerCase();
-    if(lower.includes('planner')) return 'Planners';
-    if(lower.includes('sticker')) return 'Stickers';
-    if(lower.endsWith('.svg') || lower.includes('corte') || lower.includes('cricut')) return 'Corte Cricut';
-    return 'Stickers';
-  }
-
-  function updateCounts(){
-    var chips = document.querySelectorAll('#filters .chip');
-    var counts = {
-      all: items.length,
-      fav: items.filter(function(x){ return x.fav; }).length,
-      Planners: items.filter(function(x){ return x.category === 'Planners'; }).length,
-      Stickers: items.filter(function(x){ return x.category === 'Stickers'; }).length,
-      'Corte Cricut': items.filter(function(x){ return x.category === 'Corte Cricut'; }).length
-    };
-    var labels = {
-      all: 'Todo',
-      fav: 'Favoritos',
-      Planners: 'Planners',
-      Stickers: 'Stickers',
-      'Corte Cricut': 'Corte Cricut'
-    };
-    chips.forEach(function(ch){
-      var f = ch.getAttribute('data-filter');
-      ch.textContent = labels[f] + ' (' + (counts[f] || 0) + ')';
-      ch.classList.toggle('active', f === activeFilter);
-    });
-  }
-
-  function render(){
-    updateCounts();
-    var q = searchQuery.trim().toLowerCase();
-    var filtered = items.filter(function(item){
-      var matchFilter = true;
-      if(activeFilter === 'fav') matchFilter = !!item.fav;
-      else if(activeFilter !== 'all') matchFilter = item.category === activeFilter;
-
-      var matchSearch = !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q);
-      return matchFilter && matchSearch;
-    });
-
-    var grid = document.getElementById('grid');
-    var empty = document.getElementById('emptyHero');
+    var grid = document.getElementById('calGrid');
     grid.innerHTML = '';
 
-    if(items.length === 0){
-      empty.style.display = 'block';
-      return;
-    }
-    empty.style.display = 'none';
+    var daysLabel = monFirst
+      ? ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']
+      : ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 
-    if(filtered.length === 0){
-      grid.innerHTML = '<p style="color:var(--soft)">No hay diseños que coincidan con el filtro o búsqueda.</p>';
-      return;
-    }
-
-    filtered.forEach(function(item){
-      var card = document.createElement('div');
-      card.className = 'card';
-
-      var thumb = document.createElement('div');
-      thumb.className = 'thumb';
-      if(item.dataUrl && item.dataUrl.startsWith('data:image/')){
-        var img = document.createElement('img');
-        img.src = item.dataUrl;
-        img.alt = item.name;
-        thumb.appendChild(img);
-      } else {
-        thumb.textContent = item.name.split('.').pop().toUpperCase() || 'ARCHIVO';
-      }
-
-      var title = document.createElement('div');
-      title.className = 'card-title';
-      title.textContent = item.name;
-
-      var meta = document.createElement('div');
-      meta.className = 'meta';
-      var sel = document.createElement('select');
-      ['Planners','Stickers','Corte Cricut'].forEach(function(cat){
-        var opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        if(item.category === cat) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener('change', function(){
-        item.category = this.value;
-        save();
-        render();
-      });
-
-      var favBtn = document.createElement('button');
-      favBtn.type = 'button';
-      favBtn.className = 'btn sm g';
-      favBtn.textContent = item.fav ? '★ Fav' : '☆ Fav';
-      favBtn.addEventListener('click', function(){
-        item.fav = !item.fav;
-        save();
-        render();
-      });
-
-      meta.appendChild(sel);
-      meta.appendChild(favBtn);
-
-      var actions = document.createElement('div');
-      actions.className = 'actions';
-
-      var dlBtn = document.createElement('a');
-      dlBtn.className = 'btn sm';
-      dlBtn.href = item.dataUrl;
-      dlBtn.download = item.name;
-      dlBtn.textContent = 'Descargar';
-
-      var delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'btn sm g';
-      delBtn.textContent = 'Eliminar';
-      delBtn.addEventListener('click', function(){
-        items = items.filter(function(x){ return x.id !== item.id; });
-        save();
-        render();
-      });
-
-      actions.appendChild(dlBtn);
-      actions.appendChild(delBtn);
-
-      card.appendChild(thumb);
-      card.appendChild(title);
-      card.appendChild(meta);
-      card.appendChild(actions);
-      grid.appendChild(card);
+    daysLabel.forEach(function(d){
+      var h = document.createElement('div');
+      h.className = 'dow';
+      h.textContent = d;
+      grid.appendChild(h);
     });
+
+    var firstDay = new Date(y, m, 1).getDay();
+    var offset = monFirst ? (firstDay === 0 ? 6 : firstDay - 1) : firstDay;
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var prevDays = new Date(y, m, 0).getDate();
+    var totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
+
+    for(var i = 0; i < totalCells; i++){
+      var cell = document.createElement('div');
+      cell.className = 'day';
+      if(i < offset){
+        cell.className += ' muted';
+        cell.textContent = prevDays - offset + i + 1;
+      } else if(i >= offset + daysInMonth){
+        cell.className += ' muted';
+        cell.textContent = i - (offset + daysInMonth) + 1;
+      } else {
+        var dayNum = i - offset + 1;
+        var numSpan = document.createElement('span');
+        numSpan.textContent = dayNum;
+        cell.appendChild(numSpan);
+
+        var ta = document.createElement('textarea');
+        ta.className = 'day-note';
+        ta.placeholder = 'Nota...';
+        var key = y + '-' + m + '-' + dayNum;
+        ta.value = dayNotes[key] || '';
+        ta.addEventListener('input', (function(k){
+          return function(){ dayNotes[k] = this.value; };
+        })(key));
+        cell.appendChild(ta);
+      }
+      grid.appendChild(cell);
+    }
   }
 
-  var fileInput = document.getElementById('fileInput');
-  document.getElementById('addBtn').addEventListener('click', function(){ fileInput.click(); });
-  document.getElementById('emptyAddBtn').addEventListener('click', function(){ fileInput.click(); });
-
-  fileInput.addEventListener('change', function(){
-    var files = Array.prototype.slice.call(this.files || []);
-    files.forEach(function(file){
-      var reader = new FileReader();
-      reader.onload = function(ev){
-        items.unshift({
-          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          name: file.name,
-          category: guessCategory(file.name),
-          fav: false,
-          dataUrl: ev.target.result
-        });
-        save();
-        render();
-      };
-      reader.readAsDataURL(file);
-    });
+  document.getElementById('designImg').addEventListener('change', function(){
+    var f = this.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      headerDataUrl = ev.target.result;
+      buildCal();
+    };
+    reader.readAsDataURL(f);
     this.value = '';
   });
 
-  document.querySelectorAll('#filters .chip').forEach(function(ch){
-    ch.addEventListener('click', function(){
-      activeFilter = this.getAttribute('data-filter');
-      render();
+  document.getElementById('clearDesignImg').addEventListener('click', function(){
+    headerDataUrl = '';
+    buildCal();
+  });
+
+  ['accentColor','year','month','monStart','titleInput','pType','pSize'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', buildCal);
+    document.getElementById(id).addEventListener('change', buildCal);
+  });
+
+  function renderSheetToDataUrl(cb){
+    var sheet = document.getElementById('sheet');
+    var rect = sheet.getBoundingClientRect();
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Math.round(rect.width) + '" height="' + Math.round(rect.height) + '">' +
+      '<foreignObject width="100%" height="100%">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml">' + sheet.outerHTML + '</div>' +
+      '</foreignObject></svg>';
+    var img = new Image();
+    img.onload = function(){
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(rect.width * 2);
+      cv.height = Math.round(rect.height * 2);
+      var ctx = cv.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0);
+      cb(cv.toDataURL('image/png'));
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  document.getElementById('expPdf').addEventListener('click', function(){
+    window.print();
+  });
+
+  document.getElementById('expPng').addEventListener('click', function(){
+    renderSheetToDataUrl(function(url){
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'pagina-planner.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     });
   });
 
-  document.getElementById('searchInput').addEventListener('input', function(){
-    searchQuery = this.value;
-    render();
+  document.getElementById('saveToStudio').addEventListener('click', function(){
+    var status = document.getElementById('statusMsg');
+    status.textContent = 'Guardando en tu taller...';
+    renderSheetToDataUrl(function(dataUrl){
+      var req = indexedDB.open('DarrmillyStudioDB', 1);
+      req.onupgradeneeded = function(e){
+        var d = e.target.result;
+        if(!d.objectStoreNames.contains('designs')){
+          d.createObjectStore('designs', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = function(e){
+        var db = e.target.result;
+        var tx = db.transaction('designs', 'readwrite');
+        var pName = document.getElementById('titleInput').value.trim() || 'Mi planner';
+        var mName = months[parseInt(mSel.value, 10) || 0];
+        var yVal = document.getElementById('year').value || '2027';
+        tx.objectStore('designs').put({
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          createdAt: Date.now(),
+          name: pName + ' - ' + mName + ' ' + yVal + '.png',
+          category: 'Planners',
+          fav: false,
+          dataUrl: dataUrl
+        });
+        tx.oncomplete = function(){
+          status.textContent = 'Guardado en Mi taller de diseños.';
+        };
+      };
+    });
   });
 
-  load();
-  render();
+  buildCal();
 })();
 </script>
 </body>
