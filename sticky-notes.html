@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editor de sticky notes — Darrmilly Studio</title>
+<style>
+:root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:20}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none}
+.brand span{color:var(--pink)}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px}
+.nav-links a{text-decoration:none;color:var(--soft);font-size:.86rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.nav-links a:hover{color:var(--ink);background:var(--bg)}
+.nav-links a.active{background:var(--pink);color:#fff}
+header{max-width:1200px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:1.5rem;margin:0}
+.app{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 300px;gap:16px}
+.stage{background:var(--paper);border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.1);min-height:500px}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+label{font-size:.82rem;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+input,select,textarea{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Darrmilly <span>Studio</span></a>
+    <div class="nav-links">
+      <a href="index.html">Mi taller de diseños</a>
+      <a href="planner.html">Planner</a>
+      <a href="stickers.html">Stickers</a>
+      <a href="sticky-notes.html" class="active">Sticky notes</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <h1>Editor de sticky notes</h1>
+  <button class="btn">Descargar hoja PNG (300 dpi)</button>
+</header>
+
+<div class="app">
+  <div class="stage">
+    <!-- Grid de notas adhesivas -->
+  </div>
+  <div class="panel">
+    <h2>Hoja</h2>
+    <label>Tamaño de papel<select><option>A4 horizontal</option></select></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label>Columnas <input type="number" value="3"></label>
+      <label>Filas <input type="number" value="2"></label>
+    </div>
+    <h2>Nota seleccionada: 1</h2>
+    <label>Texto <textarea rows="3" placeholder="Escribe aquí..."></textarea></label>
+    <label>Fondo <input type="color" value="#fff2a8"></label>
+    <label>Color de texto <input type="color" value="#1f2a44"></label>
+    <label>Tamaño de letra <input type="range"></label>
+    <label>Imagen o diseño <input type="file" accept="image/*"></label>
+  </div>
+</div>
+</body>
+</html>
