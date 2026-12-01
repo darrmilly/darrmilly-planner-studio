@@ -20,11 +20,17 @@ nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);paddin
 header{max-width:1200px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 h1{font-size:1.5rem;margin:0}
 .app{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 300px;gap:16px}
-.stage{background:var(--paper);border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.1);min-height:500px}
-.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stage{background:#cfe9dc;background-image:linear-gradient(#b4d8c6 1px,transparent 1px),linear-gradient(90deg,#b4d8c6 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:14px;display:grid;place-items:start center}
+canvas{width:100%;max-width:900px;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.2);cursor:pointer;display:block;background:#fff}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.panel h2{font-size:1rem;margin:4px 0 0}
 label{font-size:.82rem;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+input[type=color]{padding:2px;height:38px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:500}
 @media (max-width:820px){.app{grid-template-columns:1fr}}
 </style>
 </head>
@@ -43,27 +49,194 @@ input,select,textarea{padding:8px 10px;border-radius:8px;border:1.5px solid var(
 
 <header>
   <h1>Editor de sticky notes</h1>
-  <button class="btn">Descargar hoja PNG (300 dpi)</button>
+  <button class="btn" id="exp" type="button">Descargar hoja PNG (300 dpi)</button>
 </header>
 
 <div class="app">
-  <div class="stage">
-    <!-- Grid de notas adhesivas -->
-  </div>
+  <div class="stage"><canvas id="cv" aria-label="Hoja de sticky notes. Haz clic en una nota para editarla"></canvas></div>
   <div class="panel">
     <h2>Hoja</h2>
-    <label>Tamaño de papel<select><option>A4 horizontal</option></select></label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <label>Columnas <input type="number" value="3"></label>
-      <label>Filas <input type="number" value="2"></label>
+    <label>Tamaño de papel
+      <select id="paper">
+        <option value="297,210">A4 horizontal</option>
+        <option value="210,297">A4 vertical</option>
+        <option value="279.4,215.9">Carta horizontal</option>
+        <option value="215.9,279.4">Carta vertical</option>
+      </select>
+    </label>
+    <div class="two">
+      <label>Columnas <input id="cols" type="number" min="1" max="6" value="3"></label>
+      <label>Filas <input id="rows" type="number" min="1" max="6" value="2"></label>
     </div>
-    <h2>Nota seleccionada: 1</h2>
-    <label>Texto <textarea rows="3" placeholder="Escribe aquí..."></textarea></label>
-    <label>Fondo <input type="color" value="#fff2a8"></label>
-    <label>Color de texto <input type="color" value="#1f2a44"></label>
-    <label>Tamaño de letra <input type="range"></label>
-    <label>Imagen o diseño <input type="file" accept="image/*"></label>
+    <h2 id="selT">Nota seleccionada: 1</h2>
+    <label>Texto <textarea id="txt" rows="3" placeholder="Escribe aquí..."></textarea></label>
+    <div class="two">
+      <label>Fondo <input id="bg" type="color" value="#fff2a8"></label>
+      <label>Color de texto <input id="fg" type="color" value="#1f2a44"></label>
+    </div>
+    <label>Tamaño de letra <input id="fs" type="range" min="10" max="70" value="22"></label>
+    <label>Imagen o diseño <input id="img" type="file" accept="image/*"></label>
+    <button class="btn g" id="clrImg" type="button">Quitar imagen</button>
   </div>
 </div>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = 297, H = 210, cols = 3, rows = 2, mar = 12, gap = 6, sel = 0, notes = [];
+  var pal = ['#fff2a8','#ffd6e0','#d4f0e4','#d6e6ff','#e8dcff','#ffe2c4'];
+  function $(id){ return document.getElementById(id); }
+
+  function ensure(){
+    var total = cols * rows;
+    while(notes.length < total){
+      var idx = notes.length;
+      notes.push({ text:'', bg:pal[idx % pal.length], fg:'#1f2a44', fs:22, img:null });
+    }
+    if(sel >= total) sel = 0;
+  }
+
+  function layout(){
+    var cw = (W - 2 * mar - (cols - 1) * gap) / cols;
+    var ch = (H - 2 * mar - (rows - 1) * gap) / rows;
+    return { cw:cw, ch:ch };
+  }
+
+  function rect(i, l){
+    return {
+      x: mar + (i % cols) * (l.cw + gap),
+      y: mar + Math.floor(i / cols) * (l.ch + gap),
+      w: l.cw,
+      h: l.ch
+    };
+  }
+
+  function draw(c, S, exporting){
+    c.fillStyle = '#fff';
+    c.fillRect(0, 0, W * S, H * S);
+    var l = layout();
+    notes.slice(0, cols * rows).forEach(function(n, i){
+      var r = rect(i, l);
+      var x = r.x * S, y = r.y * S, w = r.w * S, h = r.h * S;
+
+      c.save();
+      c.fillStyle = n.bg;
+      c.fillRect(x, y, w, h);
+
+      if(n.img){
+        var ratio = Math.min(w / n.img.width, h / n.img.height) * 0.65;
+        var iw = n.img.width * ratio, ih = n.img.height * ratio;
+        c.drawImage(n.img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+      }
+
+      if(n.text){
+        var px = (n.fs / 100) * Math.min(w, h);
+        c.font = '600 ' + px + 'px system-ui,-apple-system,"Segoe UI",sans-serif';
+        c.fillStyle = n.fg;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        var lines = n.text.split('\n');
+        var lh = px * 1.25;
+        var startY = y + h / 2 - ((lines.length - 1) * lh) / 2;
+        lines.forEach(function(line, li){
+          c.fillText(line, x + w / 2, startY + li * lh);
+        });
+      }
+
+      if(!exporting && i === sel){
+        c.strokeStyle = '#e8467c';
+        c.lineWidth = Math.max(2, S * 0.7);
+        c.strokeRect(x, y, w, h);
+      }
+      c.restore();
+    });
+  }
+
+  function syncPanel(){
+    ensure();
+    var n = notes[sel];
+    $('selT').textContent = 'Nota seleccionada: ' + (sel + 1);
+    $('txt').value = n.text;
+    $('bg').value = n.bg;
+    $('fg').value = n.fg;
+    $('fs').value = n.fs;
+  }
+
+  function render(){
+    ensure();
+    var S = 4;
+    cv.width = W * S;
+    cv.height = H * S;
+    draw(ctx, S, false);
+    syncPanel();
+  }
+
+  function updateSheet(){
+    var dims = $('paper').value.split(',');
+    W = parseFloat(dims[0]);
+    H = parseFloat(dims[1]);
+    cols = Math.min(6, Math.max(1, parseInt($('cols').value, 10) || 1));
+    rows = Math.min(6, Math.max(1, parseInt($('rows').value, 10) || 1));
+    render();
+  }
+
+  $('paper').addEventListener('input', updateSheet);
+  $('cols').addEventListener('input', updateSheet);
+  $('rows').addEventListener('input', updateSheet);
+
+  cv.addEventListener('click', function(e){
+    var b = cv.getBoundingClientRect();
+    var mx = ((e.clientX - b.left) / b.width) * W;
+    var my = ((e.clientY - b.top) / b.height) * H;
+    var l = layout();
+    for(var i = 0; i < cols * rows; i++){
+      var r = rect(i, l);
+      if(mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h){
+        sel = i;
+        syncPanel();
+        draw(ctx, 4, false);
+        return;
+      }
+    }
+  });
+
+  $('txt').addEventListener('input', function(){ notes[sel].text = this.value; draw(ctx, 4, false); });
+  $('bg').addEventListener('input', function(){ notes[sel].bg = this.value; draw(ctx, 4, false); });
+  $('fg').addEventListener('input', function(){ notes[sel].fg = this.value; draw(ctx, 4, false); });
+  $('fs').addEventListener('input', function(){ notes[sel].fs = parseInt(this.value, 10); draw(ctx, 4, false); });
+
+  $('img').addEventListener('change', function(){
+    var f = this.files[0];
+    if(!f) return;
+    var im = new Image();
+    im.onload = function(){ notes[sel].img = im; draw(ctx, 4, false); };
+    im.src = URL.createObjectURL(f);
+    this.value = '';
+  });
+
+  $('clrImg').addEventListener('click', function(){
+    notes[sel].img = null;
+    draw(ctx, 4, false);
+  });
+
+  $('exp').addEventListener('click', function(){
+    var S = 300 / 25.4;
+    var out = document.createElement('canvas');
+    out.width = Math.round(W * S);
+    out.height = Math.round(H * S);
+    draw(out.getContext('2d'), S, true);
+    out.toBlob(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hoja-sticky-notes.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }, 'image/png');
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
