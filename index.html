@@ -3,49 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Editor de planner — Darrmilly Studio</title>
+<title>Estudio de bloques y sticky notes — Darrmilly Studio</title>
 <style>
-:root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c;--accent:#e8467c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827}}
+:root{--ink:#1f2a44;--soft:#5b6785;--paper:#fff;--line:#d9e0ea;--bg:#eef2f1;--pink:#e8467c;--canvas-bg:#d6dcd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2f8;--soft:#9fb0c8;--paper:#1b2438;--line:#2e3a55;--bg:#111827;--canvas-bg:#232c3d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.top-nav{background:var(--paper);border-bottom:1.5px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:20}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nav-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none}
 .brand span{color:var(--pink)}
 .nav-links{display:flex;flex-wrap:wrap;gap:6px}
-.nav-links a{text-decoration:none;color:var(--soft);font-size:.86rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.nav-links a{text-decoration:none;color:var(--soft);font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
 .nav-links a:hover{color:var(--ink);background:var(--bg)}
 .nav-links a.active{background:var(--pink);color:#fff}
-header{max-width:1200px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-h1{font-size:1.5rem;margin:0}
-.app{max-width:1200px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 310px;gap:16px}
-.stage{background:#d8e3e0;border-radius:14px;padding:18px;display:grid;place-items:start center}
-.sheet{width:100%;max-width:740px;background:#fff;color:#1f2a44;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
-.sheet-top{height:10px;background:var(--accent)}
-.sheet-body{padding:20px 24px 24px}
-.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.head-left{display:flex;align-items:center;gap:12px}
-.header-img{max-width:64px;max-height:64px;object-fit:contain;border-radius:8px;display:none}
-.month-title{font-size:2rem;font-weight:800;margin:0;line-height:1.1;color:#1f2a44}
-.year-sub{color:#5b6785;font-size:.95rem;margin-top:2px}
-.planner-tag{color:#5b6785;font-size:.9rem;font-weight:600}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1.5px solid #d9e0ea;border-left:1.5px solid #d9e0ea}
-.dow{background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;text-align:center;padding:7px 4px;border-right:1.5px solid var(--accent)}
-.day{min-height:88px;padding:6px 8px;border-right:1.5px solid #d9e0ea;border-bottom:1.5px solid #d9e0ea;font-size:.85rem;font-weight:600;color:#1f2a44;background:#fff;display:flex;flex-direction:column;gap:4px}
-.day.muted{background:#f7f9fb;color:#9aa6bc}
-.day-note{width:100%;border:0;background:transparent;font:400 .76rem/1.25 system-ui,sans-serif;color:#1f2a44;resize:none;padding:0;min-height:48px;outline:none}
-.day-note:focus{background:#fff8fb;border-radius:4px;padding:2px}
-.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:start}
-label{font-size:.82rem;color:var(--soft);display:flex;flex-direction:column;gap:3px}
-input,select,button{font:inherit;color:inherit}
-input,select{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);width:100%}
-input[type=color]{padding:2px;height:38px}
-.btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+
+.toolbar{max-width:1320px;margin:10px auto 0;padding:8px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tool-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill-btn{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:.82rem;font-weight:600;cursor:pointer}
+.pill-btn.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.84rem}
 .btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.status{font-size:.8rem;color:var(--soft);min-height:18px}
-@media (max-width:820px){.app{grid-template-columns:1fr}.day{min-height:66px}}
-@media print{nav.top-nav,header,.panel,.status{display:none!important}.stage{padding:0;background:#fff}.sheet{box-shadow:none;max-width:100%}}
+
+.workspace{max-width:1320px;margin:12px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.canvas-area{background:var(--canvas-bg);border:1.5px solid var(--line);border-radius:14px;padding:24px;min-height:540px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+
+.sheet{background:#fff;color:#1f2a44;box-shadow:0 6px 24px rgba(0,0,0,.16);padding:14px;display:grid;gap:10px;transition:width .2s ease}
+.sheet.a4-land{width:760px;min-height:536px}
+.sheet.a4-port{width:540px;min-height:760px}
+.sheet.letter-land{width:760px;min-height:587px}
+.sheet.letter-port{width:560px;min-height:724px}
+
+.slot{border:1.5px solid #cbd5e1;border-radius:6px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;cursor:pointer;text-align:center;overflow:hidden;min-height:170px}
+.slot.selected{outline:2.5px solid var(--pink);outline-offset:-1px}
+.slot-empty{display:flex;flex-direction:column;align-items:center;gap:8px;color:#334155;font-weight:700;font-size:.95rem}
+.plus-circle{width:34px;height:34px;border-radius:50%;border:2px solid var(--pink);color:var(--pink);display:grid;place-items:center;font-size:1.25rem;line-height:1;font-weight:700}
+.slot-img{max-width:85%;max-height:110px;object-fit:contain;border-radius:6px;margin-bottom:6px}
+.slot-text{white-space:pre-line;word-break:break-word;font-weight:600}
+
+.side-panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.side-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.badge{background:rgba(232,70,124,.14);color:var(--pink);font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:999px}
+label{font-size:.8rem;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;width:100%}
+input[type=color]{padding:2px;height:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status{font-size:.78rem;color:var(--soft);min-height:18px}
+@media (max-width:920px){.workspace{grid-template-columns:1fr}.sheet{width:100%!important;min-height:420px!important}}
 </style>
 </head>
 <body>
@@ -54,188 +58,296 @@ input[type=color]{padding:2px;height:38px}
     <a class="brand" href="index.html">Darrmilly <span>Studio</span></a>
     <div class="nav-links">
       <a href="index.html">Mi taller de diseños</a>
-      <a href="planner.html" class="active">Planner</a>
+      <a href="planner.html">Planner</a>
       <a href="stickers.html">Stickers</a>
-      <a href="sticky-notes.html">Sticky notes</a>
+      <a href="sticky-notes.html" class="active">Sticky notes</a>
     </div>
   </div>
 </nav>
 
-<header>
-  <h1>Generador de planner</h1>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn g" id="saveToStudio" type="button">Guardar en mi taller</button>
-    <button class="btn g" id="expPng" type="button">Descargar esta página (PNG)</button>
-    <button class="btn" id="expPdf" type="button">Descargar planner completo (PDF)</button>
+<div class="toolbar">
+  <div class="tool-group">
+    <button type="button" class="pill-btn active" data-mode="blocks">Bloques (+)</button>
+    <button type="button" class="pill-btn" id="undoBtn">Deshacer</button>
+    <button type="button" class="pill-btn" id="redoBtn">Rehacer</button>
+    <button type="button" class="pill-btn" id="resetBtn">Reiniciar hoja</button>
   </div>
-</header>
+  <div class="tool-group">
+    <button type="button" class="btn g" id="saveTallerBtn">Guardar en mi taller</button>
+    <button type="button" class="btn" id="exportPngBtn">Descargar PNG</button>
+  </div>
+</div>
 
-<div class="app">
-  <div class="stage">
-    <div class="sheet" id="sheet">
-      <div class="sheet-top"></div>
-      <div class="sheet-body">
-        <div class="sheet-head">
-          <div class="head-left">
-            <img id="headerImg" class="header-img" alt="Diseño del planner">
-            <div>
-              <h2 class="month-title" id="mTitle">Enero</h2>
-              <div class="year-sub" id="ySub">2027</div>
-            </div>
-          </div>
-          <div class="planner-tag" id="pName">Mi planner</div>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
+<div class="workspace">
+  <div class="canvas-area">
+    <div class="sheet a4-land" id="sheet"></div>
+  </div>
+
+  <div class="side-panel">
+    <div class="side-header">
+      <strong>Configuración</strong>
+      <span class="badge" id="currentSizeBadge">A4 Landscape</span>
     </div>
-  </div>
 
-  <div class="panel">
-    <label>Color principal
-      <input id="accentColor" type="color" value="#e8467c">
-    </label>
-    <label>Tipo de página
-      <select id="pType">
-        <option value="monthly">Mensual (12 páginas)</option>
-        <option value="weekly">Semanal</option>
-        <option value="daily">Diario</option>
+    <label>Tamaño de hoja
+      <select id="sizeSelect">
+        <option value="a4-land" selected>A4 Landscape (297 × 210 mm)</option>
+        <option value="a4-port">A4 Portrait (210 × 297 mm)</option>
+        <option value="letter-land">Letter Landscape (11 × 8.5 in)</option>
+        <option value="letter-port">Letter Portrait (8.5 × 11 in)</option>
       </select>
     </label>
-    <label>Tamaño
-      <select id="pSize">
-        <option value="a5">A5 vertical</option>
-        <option value="letter">Carta vertical</option>
-        <option value="a4">A4 vertical</option>
-      </select>
+
+    <div class="two">
+      <label>Columnas <input type="number" id="colsInput" min="1" max="6" value="3"></label>
+      <label>Filas <input type="number" id="rowsInput" min="1" max="6" value="2"></label>
+    </div>
+
+    <strong style="margin-top:4px" id="slotTitle">Bloque 1</strong>
+    <label>Texto o título
+      <textarea id="slotText" rows="3" placeholder="Escribe una nota, título o frase..."></textarea>
     </label>
-    <label>Año <input id="year" type="number" min="2020" max="2040" value="2027"></label>
-    <label>Mes de inicio
-      <select id="month"></select>
+
+    <div class="two">
+      <label>Color de bloque <input type="color" id="slotBg" value="#fff9db"></label>
+      <label>Color de texto <input type="color" id="slotFg" value="#1f2a44"></label>
+    </div>
+
+    <label>Tamaño de letra (px)
+      <input type="range" id="slotSize" min="12" max="42" value="18">
     </label>
-    <label>Nombre del planner <input id="titleInput" type="text" value="Mi planner"></label>
-    <label>Agregar diseño o imagen
-      <input id="designImg" type="file" accept="image/*">
+
+    <label>Agregar imagen o diseño
+      <input type="file" id="slotImgInput" accept="image/*">
     </label>
-    <button class="btn g" id="clearDesignImg" type="button">Quitar imagen</button>
-    <label style="flex-direction:row;align-items:center;gap:8px">
-      <input id="monStart" type="checkbox" checked style="width:auto"> La semana empieza en lunes
-    </label>
-    <div class="status" id="statusMsg"></div>
+
+    <div class="two">
+      <button type="button" class="btn g" id="clearImgBtn">Quitar imagen</button>
+      <button type="button" class="btn g" id="clearSlotBtn">Vaciar bloque</button>
+    </div>
+
+    <div class="status" id="statusMsg">Haz clic en un bloque para editarlo.</div>
   </div>
 </div>
 
 <script>
 (function(){
-  var months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  var mSel = document.getElementById('month');
-  months.forEach(function(name, i){
-    var opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = name;
-    mSel.appendChild(opt);
+  var sheet = document.getElementById('sheet');
+  var sizeSelect = document.getElementById('sizeSelect');
+  var colsInput = document.getElementById('colsInput');
+  var rowsInput = document.getElementById('rowsInput');
+  var slotTitle = document.getElementById('slotTitle');
+  var slotText = document.getElementById('slotText');
+  var slotBg = document.getElementById('slotBg');
+  var slotFg = document.getElementById('slotFg');
+  var slotSize = document.getElementById('slotSize');
+  var slotImgInput = document.getElementById('slotImgInput');
+  var badge = document.getElementById('currentSizeBadge');
+  var statusMsg = document.getElementById('statusMsg');
+
+  var pastel = ['#fff9db','#ffe3ec','#e6fcf5','#edf2ff','#f3f0ff','#fff4e6'];
+  var state = {
+    sizeKey: 'a4-land',
+    cols: 3,
+    rows: 2,
+    selected: 0,
+    slots: []
+  };
+  var history = [];
+  var future = [];
+
+  function makeSlots(count){
+    var arr = [];
+    for(var i = 0; i < count; i++){
+      arr.push({
+        text: '',
+        bg: pastel[i % pastel.length],
+        fg: '#1f2a44',
+        fontSize: 18,
+        img: ''
+      });
+    }
+    return arr;
+  }
+
+  function snapshot(){
+    history.push(JSON.stringify(state));
+    if(history.length > 30) history.shift();
+    future = [];
+  }
+
+  function ensureCount(){
+    var needed = state.cols * state.rows;
+    while(state.slots.length < needed){
+      var idx = state.slots.length;
+      state.slots.push({
+        text: '',
+        bg: pastel[idx % pastel.length],
+        fg: '#1f2a44',
+        fontSize: 18,
+        img: ''
+      });
+    }
+    if(state.selected >= needed) state.selected = 0;
+  }
+
+  function syncPanel(){
+    ensureCount();
+    var s = state.slots[state.selected];
+    slotTitle.textContent = 'Bloque ' + (state.selected + 1);
+    slotText.value = s.text;
+    slotBg.value = s.bg;
+    slotFg.value = s.fg;
+    slotSize.value = s.fontSize;
+    badge.textContent = sizeSelect.options[sizeSelect.selectedIndex].text.split(' (')[0];
+  }
+
+  function render(){
+    ensureCount();
+    sheet.className = 'sheet ' + state.sizeKey;
+    sheet.style.gridTemplateColumns = 'repeat(' + state.cols + ', 1fr)';
+    sheet.style.gridTemplateRows = 'repeat(' + state.rows + ', minmax(170px, 1fr))';
+    sheet.innerHTML = '';
+
+    var total = state.cols * state.rows;
+    for(var i = 0; i < total; i++){
+      var item = state.slots[i];
+      var div = document.createElement('div');
+      div.className = 'slot' + (i === state.selected ? ' selected' : '');
+      div.style.backgroundColor = item.bg;
+      div.style.color = item.fg;
+
+      var hasContent = !!(item.text.trim() || item.img);
+      if(!hasContent){
+        var emptyBox = document.createElement('div');
+        emptyBox.className = 'slot-empty';
+        var circle = document.createElement('span');
+        circle.className = 'plus-circle';
+        circle.textContent = '+';
+        var lbl = document.createElement('span');
+        lbl.textContent = 'Click to edit';
+        emptyBox.appendChild(circle);
+        emptyBox.appendChild(lbl);
+        div.appendChild(emptyBox);
+      } else {
+        if(item.img){
+          var im = document.createElement('img');
+          im.className = 'slot-img';
+          im.src = item.img;
+          im.alt = 'Diseño bloque ' + (i + 1);
+          div.appendChild(im);
+        }
+        if(item.text.trim()){
+          var tx = document.createElement('div');
+          tx.className = 'slot-text';
+          tx.style.fontSize = item.fontSize + 'px';
+          tx.textContent = item.text;
+          div.appendChild(tx);
+        }
+      }
+
+      div.addEventListener('click', (function(idx){
+        return function(){
+          state.selected = idx;
+          syncPanel();
+          render();
+          slotText.focus();
+        };
+      })(i));
+
+      sheet.appendChild(div);
+    }
+    syncPanel();
+  }
+
+  sizeSelect.addEventListener('change', function(){
+    snapshot();
+    state.sizeKey = this.value;
+    render();
   });
 
-  var dayNotes = {};
-  var headerDataUrl = '';
+  colsInput.addEventListener('input', function(){
+    snapshot();
+    state.cols = Math.min(6, Math.max(1, parseInt(this.value, 10) || 1));
+    render();
+  });
 
-  function setAccent(){
-    var col = document.getElementById('accentColor').value;
-    document.documentElement.style.setProperty('--accent', col);
-  }
+  rowsInput.addEventListener('input', function(){
+    snapshot();
+    state.rows = Math.min(6, Math.max(1, parseInt(this.value, 10) || 1));
+    render();
+  });
 
-  function buildCal(){
-    setAccent();
-    var y = parseInt(document.getElementById('year').value, 10) || 2027;
-    var m = parseInt(mSel.value, 10) || 0;
-    var monFirst = document.getElementById('monStart').checked;
-    var pName = document.getElementById('titleInput').value.trim() || 'Mi planner';
+  slotText.addEventListener('input', function(){
+    state.slots[state.selected].text = this.value;
+    render();
+  });
 
-    document.getElementById('mTitle').textContent = months[m];
-    document.getElementById('ySub').textContent = y;
-    document.getElementById('pName').textContent = pName;
+  slotBg.addEventListener('input', function(){
+    state.slots[state.selected].bg = this.value;
+    render();
+  });
 
-    var imgEl = document.getElementById('headerImg');
-    if(headerDataUrl){
-      imgEl.src = headerDataUrl;
-      imgEl.style.display = 'block';
-    } else {
-      imgEl.removeAttribute('src');
-      imgEl.style.display = 'none';
-    }
+  slotFg.addEventListener('input', function(){
+    state.slots[state.selected].fg = this.value;
+    render();
+  });
 
-    var grid = document.getElementById('calGrid');
-    grid.innerHTML = '';
+  slotSize.addEventListener('input', function(){
+    state.slots[state.selected].fontSize = parseInt(this.value, 10) || 18;
+    render();
+  });
 
-    var daysLabel = monFirst
-      ? ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']
-      : ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-
-    daysLabel.forEach(function(d){
-      var h = document.createElement('div');
-      h.className = 'dow';
-      h.textContent = d;
-      grid.appendChild(h);
-    });
-
-    var firstDay = new Date(y, m, 1).getDay();
-    var offset = monFirst ? (firstDay === 0 ? 6 : firstDay - 1) : firstDay;
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
-    var prevDays = new Date(y, m, 0).getDate();
-    var totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
-
-    for(var i = 0; i < totalCells; i++){
-      var cell = document.createElement('div');
-      cell.className = 'day';
-      if(i < offset){
-        cell.className += ' muted';
-        cell.textContent = prevDays - offset + i + 1;
-      } else if(i >= offset + daysInMonth){
-        cell.className += ' muted';
-        cell.textContent = i - (offset + daysInMonth) + 1;
-      } else {
-        var dayNum = i - offset + 1;
-        var numSpan = document.createElement('span');
-        numSpan.textContent = dayNum;
-        cell.appendChild(numSpan);
-
-        var ta = document.createElement('textarea');
-        ta.className = 'day-note';
-        ta.placeholder = 'Nota...';
-        var key = y + '-' + m + '-' + dayNum;
-        ta.value = dayNotes[key] || '';
-        ta.addEventListener('input', (function(k){
-          return function(){ dayNotes[k] = this.value; };
-        })(key));
-        cell.appendChild(ta);
-      }
-      grid.appendChild(cell);
-    }
-  }
-
-  document.getElementById('designImg').addEventListener('change', function(){
+  slotImgInput.addEventListener('change', function(){
     var f = this.files[0];
     if(!f) return;
+    snapshot();
     var reader = new FileReader();
     reader.onload = function(ev){
-      headerDataUrl = ev.target.result;
-      buildCal();
+      state.slots[state.selected].img = ev.target.result;
+      render();
+      statusMsg.textContent = 'Imagen agregada al Bloque ' + (state.selected + 1) + '.';
     };
     reader.readAsDataURL(f);
     this.value = '';
   });
 
-  document.getElementById('clearDesignImg').addEventListener('click', function(){
-    headerDataUrl = '';
-    buildCal();
+  document.getElementById('clearImgBtn').addEventListener('click', function(){
+    snapshot();
+    state.slots[state.selected].img = '';
+    render();
   });
 
-  ['accentColor','year','month','monStart','titleInput','pType','pSize'].forEach(function(id){
-    document.getElementById(id).addEventListener('input', buildCal);
-    document.getElementById(id).addEventListener('change', buildCal);
+  document.getElementById('clearSlotBtn').addEventListener('click', function(){
+    snapshot();
+    state.slots[state.selected].text = '';
+    state.slots[state.selected].img = '';
+    render();
   });
 
-  function renderSheetToDataUrl(cb){
-    var sheet = document.getElementById('sheet');
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    snapshot();
+    state.slots = makeSlots(state.cols * state.rows);
+    state.selected = 0;
+    render();
+    statusMsg.textContent = 'Hoja reiniciada.';
+  });
+
+  document.getElementById('undoBtn').addEventListener('click', function(){
+    if(!history.length) return;
+    future.push(JSON.stringify(state));
+    state = JSON.parse(history.pop());
+    render();
+  });
+
+  document.getElementById('redoBtn').addEventListener('click', function(){
+    if(!future.length) return;
+    history.push(JSON.stringify(state));
+    state = JSON.parse(future.pop());
+    render();
+  });
+
+  function renderToDataUrl(cb){
     var rect = sheet.getBoundingClientRect();
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Math.round(rect.width) + '" height="' + Math.round(rect.height) + '">' +
       '<foreignObject width="100%" height="100%">' +
@@ -254,25 +366,21 @@ input[type=color]{padding:2px;height:38px}
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  document.getElementById('expPdf').addEventListener('click', function(){
-    window.print();
-  });
-
-  document.getElementById('expPng').addEventListener('click', function(){
-    renderSheetToDataUrl(function(url){
+  document.getElementById('exportPngBtn').addEventListener('click', function(){
+    renderToDataUrl(function(url){
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'pagina-planner.png';
+      a.download = 'estudio-darrmilly.png';
       document.body.appendChild(a);
       a.click();
       a.remove();
+      statusMsg.textContent = 'PNG descargado.';
     });
   });
 
-  document.getElementById('saveToStudio').addEventListener('click', function(){
-    var status = document.getElementById('statusMsg');
-    status.textContent = 'Guardando en tu taller...';
-    renderSheetToDataUrl(function(dataUrl){
+  document.getElementById('saveTallerBtn').addEventListener('click', function(){
+    statusMsg.textContent = 'Guardando en Mi taller...';
+    renderToDataUrl(function(dataUrl){
       var req = indexedDB.open('DarrmillyStudioDB', 1);
       req.onupgradeneeded = function(e){
         var d = e.target.result;
@@ -283,25 +391,23 @@ input[type=color]{padding:2px;height:38px}
       req.onsuccess = function(e){
         var db = e.target.result;
         var tx = db.transaction('designs', 'readwrite');
-        var pName = document.getElementById('titleInput').value.trim() || 'Mi planner';
-        var mName = months[parseInt(mSel.value, 10) || 0];
-        var yVal = document.getElementById('year').value || '2027';
         tx.objectStore('designs').put({
           id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           createdAt: Date.now(),
-          name: pName + ' - ' + mName + ' ' + yVal + '.png',
-          category: 'Planners',
+          name: 'Hoja-' + state.sizeKey + '-' + new Date().toISOString().slice(0, 10) + '.png',
+          category: 'Sticky notes',
           fav: false,
           dataUrl: dataUrl
         });
         tx.oncomplete = function(){
-          status.textContent = 'Guardado en Mi taller de diseños.';
+          statusMsg.textContent = 'Guardado en Mi taller de diseños.';
         };
       };
     });
   });
 
-  buildCal();
+  state.slots = makeSlots(state.cols * state.rows);
+  render();
 })();
 </script>
 </body>
